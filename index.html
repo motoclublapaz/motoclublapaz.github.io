@@ -199,23 +199,6 @@ details p{color:var(--mute);padding-bottom:16px}
 .join{text-align:center;padding-top:56px}
 .join h2{font:600 clamp(28px,3.5vw,40px) Inter,sans-serif;letter-spacing:.06em;margin-bottom:22px}
 
-/* miembros */
-#miembros{display:none;background:#0d0d0d;border-top:1px solid var(--line)}
-#miembros.in{display:block}
-.apphead{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:22px}
-.appgrid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px}
-@media(max-width:860px){.appgrid{grid-template-columns:1fr}}
-.list{display:flex;flex-direction:column;gap:8px}
-.list button{background:var(--b2);border:1px solid var(--line);text-align:left;display:block;width:100%;padding:12px 14px;color:#fff;font-weight:600}
-.list button.sel{border-color:var(--or)}
-.list button small{display:block;color:var(--mute);font-weight:400;font-size:13px}
-.map{background:#161616;border:1px solid var(--line)}
-.map svg{width:100%;height:auto;aspect-ratio:16/10}
-.stats{display:flex;flex-wrap:wrap;gap:24px;padding:14px 18px;border-top:1px solid var(--line)}
-.stats b{display:block;font:700 26px Inter,sans-serif;color:#fff}
-.drop{border:1px dashed #ffffff40;padding:18px;text-align:center;margin-top:12px}
-.drop.on{border-color:var(--or);background:#f8650614}
-
 /* modales */
 dialog{border:1px solid var(--line);padding:0;background:#141414;color:var(--ink);width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px)}
 dialog::backdrop{background:#000c}
@@ -293,7 +276,7 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
   <nav class="links" aria-label="Secciones"><a href="#inicio" class="on">Inicio</a><a href="#salidas">Salidas</a><a href="#albumes">Álbumes</a><a href="#experiencias">Experiencias</a><a href="#eventos">Eventos</a><a href="#historia">Historia</a></nav>
   <div class="right">
     <span class="sq lang" title="Idioma">ES</span>
-    <button class="sq" id="openLogin" aria-label="Ingreso de miembros"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></button>
+    <a class="sq" href="miembros/" aria-label="Ingreso de miembros"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></a>
     <button class="btn" data-ride>Rueda con nosotros</button>
   </div>
 </header>
@@ -400,24 +383,10 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
   <div>
     <div class="eb">Mapa de miembros</div>
     <h2>Todas las rutas.<br>Un solo mapa.</h2>
-    <p class="lead">La base de rutas del MotoClub La Paz: cada track de Google Earth o GPS, con distancia, altura y nivel. Solo para miembros aprobados por la directiva.</p>
-    <button class="btn" id="openMap">Abrir el mapa</button>
+    <p class="lead">La base de rutas del MotoClub La Paz: cada track de Google Earth o GPS, con distancia, altura y nivel. Se abre con el PIN del club, que la directiva da a cada miembro.</p>
+    <a class="btn" href="miembros/" style="margin-top:22px">Abrir el mapa</a>
   </div>
   <svg class="cut" viewBox="0 0 600 400" aria-hidden="true"><rect width="600" height="400" fill="#2a2d33"/><path d="M0 260 C80 230 120 280 200 250 C280 220 300 150 380 140 C460 130 520 170 600 150 V400 H0Z" fill="#33373e"/><path d="M0 120 C100 90 160 140 260 110 C360 80 420 40 600 60" fill="none" stroke="#3d424a" stroke-width="30"/><g fill="none" stroke="#ffffff1a"><path d="M60 0 V400 M180 0 V400 M300 0 V400 M420 0 V400 M540 0 V400 M0 80 H600 M0 200 H600 M0 320 H600"/></g><path d="M70 320 C140 280 170 300 230 240 C280 190 330 220 380 170 C420 130 480 150 540 100" fill="none" stroke="#f86506" stroke-width="3" opacity=".55"/><path d="M100 140 C170 170 240 120 320 130 C400 140 430 90 500 70" fill="none" stroke="#3fae4a" stroke-width="3" opacity=".5"/><path d="M120 360 C200 330 260 350 330 300" fill="none" stroke="#2d7fe0" stroke-width="3" opacity=".5"/><rect x="220" y="150" width="160" height="100" fill="#0a0a0acc"/><rect x="284" y="168" width="32" height="26" fill="#f86506"/><path d="M290 168 V160 a10 10 0 0 1 20 0 V168" fill="none" stroke="#f86506" stroke-width="4"/><text x="300" y="226" fill="#fff" font-size="13" font-family="Inter" font-weight="600" letter-spacing="2" text-anchor="middle">SOLO MIEMBROS</text></svg>
-</div></section>
-
-<section class="sec" id="miembros"><div class="wrap">
-  <div class="apphead"><div><div class="eb">Área de miembros · demostración con rutas inventadas</div><h2>Rutas del club</h2></div><button class="btn gh" id="logout">Salir</button></div>
-  <div class="appgrid">
-    <div>
-      <label for="filt" style="margin-top:0">Modalidad</label>
-      <select id="filt"><option value="">Todas</option><option>Nivel 1 · Big Trail / Touring</option><option>Nivel 2 · Adventure</option><option>Nivel 3 · Trail / Rally</option><option>Nivel 4 · Enduro Técnico</option><option>Nivel 5 · Hard Enduro</option></select>
-      <div class="list" id="rList" style="margin-top:14px"></div>
-      <div class="drop" id="drop"><b>Subir ruta</b><br><span class="note">Arrastra un archivo KML, KMZ o GPX, o elígelo</span><input type="file" id="file" accept=".kml,.kmz,.gpx" style="margin-top:10px"></div>
-      <p class="note" style="margin-top:8px">Es una demostración: las rutas que subas se quedan solo en tu navegador y nadie más las ve.</p>
-    </div>
-    <div class="map"><svg id="mapSvg" viewBox="0 0 800 500" role="img" aria-label="Mapa de la ruta seleccionada"></svg><div class="stats" id="stats"></div></div>
-  </div>
 </div></section>
 
 <section class="sec club" id="club"><div class="wrap">
@@ -477,16 +446,6 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
   <div class="av" id="aV" tabindex="0" aria-label="Fotos del álbum"></div>
   <div class="af"><button type="button" id="aP" aria-label="Foto anterior">←</button><span id="aN" aria-live="polite"></span><button type="button" id="aS" aria-label="Foto siguiente">→</button></div>
 </dialog>
-<dialog id="dLogin" aria-labelledby="logT">
-  <form id="loginForm" method="dialog">
-    <div class="mtop"><h2 id="logT" style="font-size:26px">Miembros</h2><button type="button" class="x" data-close aria-label="Cerrar">×</button></div>
-    <p style="margin-top:14px">El área de miembros está en construcción. Cuando esté lista, cada cuenta será aprobada por la directiva y ahí vivirá la base privada de rutas del club.</p>
-    <p class="note" style="margin-top:10px">Mientras tanto puedes ver una demostración con rutas inventadas: no contiene rutas reales del club.</p>
-    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px"><button class="btn" type="submit">Ver demostración</button><button class="btn gh" type="button" id="reqBtn" data-ride data-tipo="miembro">Quiero ser miembro</button></div>
-  </form>
-</dialog>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -576,7 +535,7 @@ const FQ=[['¿Puedo hacer las rutas por mi cuenta?','No las compartimos. Muchas 
 $('faq').innerHTML=FQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
 /* modales */
-const dR=$('dRide'),dL=$('dLogin');
+const dR=$('dRide');
 const open=d=>{try{d.showModal()}catch(e){d.setAttribute('open','')}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ride]');if(b){e.preventDefault();$('rideForm').style.display='';$('rideDone').style.display='none';
   if(b.dataset.tipo&&b.dataset.tipo!=='miembro'){const r=document.querySelector(`input[name=tipo][value=${b.dataset.tipo}]`);if(r)r.checked=true}
@@ -584,7 +543,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ride]');if
   dR.dataset.exp=b.dataset.exp||'';dR.dataset.miembro=b.dataset.tipo==='miembro'?'1':'';
   $('rideT').textContent=b.dataset.tipo==='miembro'?'Quiero ser miembro':'Rueda con nosotros';open(dR)}
   const c=e.target.closest('[data-close]');if(c)c.closest('dialog').close()});
-for(const d of [dR,dL])d.addEventListener('click',e=>{if(e.target===d)d.close()});
+for(const d of [dR])d.addEventListener('click',e=>{if(e.target===d)d.close()});
 $('rideForm').addEventListener('submit',e=>{e.preventDefault();
   const t=document.querySelector('input[name=tipo]:checked').value;
   const L=[`Hola MotoClub La Paz, soy ${$('rName').value||'(nombre)'}.`,dR.dataset.miembro?'Me gustaría ser miembro del club.':(t==='grupo'?'Me gustaría acompañarlos en una salida del club.':'Me gustaría coordinar una visita para rodar con ustedes.'),dR.dataset.exp?`Me interesa la experiencia: ${dR.dataset.exp}.`:'',`Modalidad: ${$('rDisc').value}.`,$('rMoto').value?`Moto y experiencia: ${$('rMoto').value}.`:'',$('rFecha').value?`Fechas: ${$('rFecha').value}.`:'',$('rCont').value?`Contacto: ${$('rCont').value}.`:''];
@@ -592,84 +551,6 @@ $('rideForm').addEventListener('submit',e=>{e.preventDefault();
 $('copyRide').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('rideTxt').textContent);$('copyRide').textContent='Copiado'}catch(e){$('copyRide').textContent='Selecciona el texto para copiarlo'}});
 
 
-const mem=$('miembros');
-const rad=x=>x*Math.PI/180;
-const hav=(a,b)=>{const R=6371,dl=rad(b[1]-a[1]),dp=rad(b[0]-a[0]);const h=Math.sin(dl/2)**2+Math.cos(rad(a[1]))*Math.cos(rad(b[1]))*Math.sin(dp/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
-/* track sintético de ejemplo (no corresponde a un lugar real) */
-const synth=(seed,n,amp,elev0,elevAmp)=>{const p=[];let x=0,y=0;for(let i=0;i<n;i++){x+=0.0008+0.0004*Math.sin(i/7+seed);y+=amp*Math.sin(i/9+seed*2)+0.0002*Math.cos(i/3);p.push([x,y,elev0+elevAmp*Math.sin(i/n*Math.PI+seed)])}return p};
-let routes=[
- {n:'Ruta de ejemplo A',d:'Nivel 2 · Adventure',s:'Ejemplo',pts:synth(1,160,0.0009,3900,500)},
- {n:'Ruta de ejemplo B',d:'Nivel 3 · Trail / Rally',s:'Ejemplo',pts:synth(2.5,120,0.0015,3200,700)},
- {n:'Ruta de ejemplo C',d:'Nivel 5 · Hard Enduro',s:'Ejemplo',pts:synth(4,90,0.002,2800,600)}];
-let sel=0;
-try{const saved=JSON.parse(localStorage.getItem('mclp-routes')||'[]');if(Array.isArray(saved))routes=routes.concat(saved)}catch(e){}
-
-function draw(){
-  const svg=$('mapSvg'),r=routes[sel];
-  if(!r){svg.innerHTML='';$('stats').innerHTML='';return}
-  const P=r.pts,W=800,H=500,pad=40;
-  const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);
-  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
-  const k=Math.cos(rad((y0+y1)/2));
-  const sx=(x1-x0)*k||1e-6,sy=(y1-y0)||1e-6,s=Math.min((W-2*pad)/sx,(H-2*pad)/sy);
-  const ox=(W-sx*s)/2,oy=(H-sy*s)/2;
-  const pt=p=>[(ox+(p[0]-x0)*k*s).toFixed(1),(H-oy-(p[1]-y0)*s).toFixed(1)];
-  const d=P.map((p,i)=>(i?'L':'M')+pt(p).join(' ')).join('');
-  let grid='';for(let i=1;i<8;i++)grid+=`<line x1="${i*100}" y1="0" x2="${i*100}" y2="${H}" stroke="#ffffff10"/>`;for(let i=1;i<5;i++)grid+=`<line x1="0" y1="${i*100}" x2="${W}" y2="${i*100}" stroke="#ffffff10"/>`;
-  const a=pt(P[0]),b=pt(P[P.length-1]);
-  svg.innerHTML=`<rect width="${W}" height="${H}" fill="#3c3c3c"/>${grid}<path d="${d}" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="9" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#f86506" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${a[0]}" cy="${a[1]}" r="9" fill="#4caf50" stroke="#fff" stroke-width="3"/><circle cx="${b[0]}" cy="${b[1]}" r="9" fill="#f86506" stroke="#fff" stroke-width="3"/><text x="${+a[0]+14}" y="${+a[1]+5}" fill="#fff" font-size="16" font-family="Barlow">Inicio</text><text x="${+b[0]+14}" y="${+b[1]+5}" fill="#fff" font-size="16" font-family="Barlow">Fin</text>`;
-  let km=0,up=0;for(let i=1;i<P.length;i++){km+=hav(P[i-1],P[i]);const dz=(P[i][2]||0)-(P[i-1][2]||0);if(dz>0)up+=dz}
-  const el=P.map(p=>p[2]).filter(v=>v);const mx=el.length?Math.max(...el):null;
-  $('stats').innerHTML=`<div><span class="note" style="color:#b5b5b5">Distancia</span><b>${km.toFixed(1)} km</b></div>`+(mx?`<div><span class="note" style="color:#b5b5b5">Altura máxima</span><b>${Math.round(mx).toLocaleString('es-BO')} m</b></div><div><span class="note" style="color:#b5b5b5">Desnivel positivo</span><b>${Math.round(up).toLocaleString('es-BO')} m</b></div>`:'')+`<div><span class="note" style="color:#b5b5b5">Puntos</span><b>${P.length}</b></div>`;
-}
-function list(){
-  const f=$('filt').value;
-  $('rList').innerHTML=routes.map((r,i)=>(!f||r.d===f||r.d==='Sin clasificar')?`<button data-i="${i}" class="${i===sel?'sel':''}">${esc(r.n)}<small>${esc(r.d)} · ${esc(r.s)}</small></button>`:'').join('');
-}
-$('rList').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){sel=+b.dataset.i;list();draw()}});
-$('filt').addEventListener('change',list);
-
-function parse(text,name){
-  const doc=new DOMParser().parseFromString(text,'application/xml');
-  let pts=[];
-  const gpx=doc.querySelectorAll('trkpt,rtept');
-  if(gpx.length){gpx.forEach(n=>{const e=n.getElementsByTagName('ele')[0];pts.push([+n.getAttribute('lon'),+n.getAttribute('lat'),e?+e.textContent:0])})}
-  else{
-    for(const c of doc.getElementsByTagName('coordinates')){c.textContent.trim().split(/\s+/).forEach(t=>{const v=t.split(',').map(Number);if(v.length>=2&&!isNaN(v[0]))pts.push([v[0],v[1],v[2]||0])})}
-    if(!pts.length)for(const c of doc.getElementsByTagName('gx:coord')){const v=c.textContent.trim().split(/\s+/).map(Number);pts.push([v[0],v[1],v[2]||0])}
-  }
-  const nm=(doc.querySelector('name')||{}).textContent||name.replace(/\.(kml|kmz|gpx)$/i,'');
-  return {n:nm.trim().slice(0,80)||name,d:'Sin clasificar',s:'Subida por ti',pts};
-}
-async function load(file){
-  try{
-    let txt;
-    if(/\.kmz$/i.test(file.name)){
-      if(!window.JSZip)throw new Error('zip');
-      const z=await JSZip.loadAsync(file);const k=Object.keys(z.files).find(f=>/\.kml$/i.test(f));
-      if(!k)throw new Error('nokml');txt=await z.files[k].async('string');
-    }else txt=await file.text();
-    const r=parse(txt,file.name);
-    if(r.pts.length<2){$('drop').querySelector('.note').textContent='No encontramos un recorrido en ese archivo.';return}
-    routes.push(r);sel=routes.length-1;$('filt').value='';list();draw();
-    try{localStorage.setItem('mclp-routes',JSON.stringify(routes.filter(x=>x.s==='Subida por ti')))}catch(e){}
-    $('drop').querySelector('.note').textContent='Listo: '+r.n;
-  }catch(e){$('drop').querySelector('.note').textContent='No pudimos leer ese archivo.'}
-}
-$('file').addEventListener('change',e=>{if(e.target.files[0])load(e.target.files[0])});
-const dz=$('drop');
-dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('on')});
-dz.addEventListener('dragleave',()=>dz.classList.remove('on'));
-dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('on');if(e.dataTransfer.files[0])load(e.dataTransfer.files[0])});
-
-
-function enter(){mem.classList.add('in');list();draw();try{sessionStorage.setItem('mclp-in','1')}catch(x){}}
-const askLogin=()=>{if(mem.classList.contains('in'))mem.scrollIntoView({behavior:RM});else open(dL)};
-$('openLogin').onclick=askLogin;$('openMap').onclick=askLogin;
-$('loginForm').addEventListener('submit',e=>{e.preventDefault();dL.close();enter();setTimeout(()=>mem.scrollIntoView({behavior:RM}),50)});
-$('reqBtn').addEventListener('click',()=>dL.close());
-$('logout').addEventListener('click',()=>{mem.classList.remove('in');try{sessionStorage.removeItem('mclp-in')}catch(x){}$('mapa').scrollIntoView({behavior:RM})});
-try{if(sessionStorage.getItem('mclp-in'))enter()}catch(x){}
 }
 </script>
 </body>
