@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MotoClub La Paz</title>
-<meta name="claude:search" content="Sitio web de un motoclub de montaña en estilo oscuro: foto grupal a pantalla completa en la portada, salidas del club, su escala de cinco niveles (big trail, adventure, trail, enduro técnico y hard enduro), álbumes de fotos de las aventuras que se abren en un visor a pantalla completa, videos, eventos, experiencias por color de dificultad, historia y un mapa privado de rutas KML, KMZ o GPX solo para miembros.">
+<meta name="claude:search" content="Sitio web de un motoclub de montaña en estilo oscuro: video aéreo del grupo a pantalla completa en la portada, salidas del club, su escala de cinco niveles (big trail, adventure, trail, enduro técnico y hard enduro), álbumes de fotos de las aventuras que se abren en un visor a pantalla completa, videos, eventos, experiencias por color de dificultad, historia y un mapa privado de rutas KML, KMZ o GPX solo para miembros.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -246,6 +246,7 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.logo img{transition:none}}
 /* fotos */
 .intro>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%}
+.intro>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
 .intro .dim{background:linear-gradient(#0009,#0000 34%,#0000 62%,#0a0a0a)}
 .intro .big{top:max(100px,13%)}
 .intro .big span{color:#fff;text-shadow:0 1px 3px #000c,0 2px 14px #000a}
@@ -297,7 +298,7 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
 
 <main>
 <section class="intro" id="inicio">
-  <img src="fotos/portada.jpg" alt="Pilotos del MotoClub La Paz reunidos con sus motos de enduro en un mirador de montaña" width="2400" height="1800" fetchpriority="high">
+  <video id="hv" src="fotos/portada.mp4" poster="fotos/portada-video.jpg" autoplay muted loop playsinline preload="auto" aria-label="Video aéreo de los pilotos del MotoClub La Paz reunidos con sus motos en la montaña"></video>
   <div class="dim"></div>
   <div class="big" aria-label="Rodar La Paz">
     <div><b>RODAR</b><span>Touring · Adventure · Trail</span></div>
@@ -491,6 +492,7 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 const DIF={gris:['#7d8a96','N1 Big Trail'],verde:['#3fae4a','N2 Adventure'],azul:['#2d7fe0','N3 Trail / Rally'],naranja:['#f86506','N4 Enduro Técnico'],rojo:['#e0362d','N5 Hard Enduro'],negro:['#e0362d','N5 Hard Enduro']};
 const pill=k=>`<span class="pill" style="background:${DIF[k][0]}${k==='negro'?';outline:1px solid #fff4':''}">${DIF[k][1]}</span>`;
 $('yr').textContent=new Date().getFullYear();
+{const v=$('hv');if(v&&matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause()}}
 const nav=$('nav');addEventListener('scroll',()=>nav.classList.toggle('sm',scrollY>60),{passive:true});
 
 /* experiencias (sin ubicaciones) */
