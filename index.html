@@ -31,8 +31,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .out{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 18px;border:1px solid #ffffff2a;font:600 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff}
 .out:hover{border-color:#fff}
 :focus-visible{outline:2px solid var(--or2);outline-offset:3px}
-input,select,textarea{font:16px Inter,sans-serif;min-height:46px;padding:10px 12px;border:1px solid #ffffff22;background:#0d0d0d;color:#fff;width:100%}
-label{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:16px 0 6px}
 .note{font-size:13px;color:var(--mute)}
 .pill{display:inline-block;font:700 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;color:#fff}
 
@@ -159,16 +157,9 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-tra
 /* modales */
 dialog{border:1px solid var(--line);padding:0;background:#141414;color:var(--ink);width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px)}
 dialog::backdrop{background:#000c}
-dialog form,.done{padding:28px}
+.ride{padding:28px}.ride h2{font-size:26px}.ride p{margin:16px 0 24px;font-size:17px;line-height:1.55;color:#ffffffd9}.ride .btn{width:100%;text-align:center}
 .mtop{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .x{width:44px;height:44px;font-size:24px;color:#fff;background:#ffffff12}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.seg label{margin:0;border:1px solid #ffffff22;padding:12px 14px;cursor:pointer;color:#fff;letter-spacing:.08em}
-.seg label small{display:block;font-weight:400;color:var(--mute);text-transform:none;letter-spacing:0;font-size:13px;margin-top:4px}
-.seg input{position:absolute;opacity:0;width:1px;min-height:0}
-.seg label:has(input:checked){border-color:var(--or);background:#f8650614}
-.done{display:none}
-.done pre{white-space:pre-wrap;background:#0a0a0a;padding:14px;font:14px/1.6 Inter,sans-serif;margin:14px 0}
 
 #dVid{--w:min(1100px,calc(100vw - 24px),calc((100dvh - 170px)*16/9));width:var(--w);max-width:none;overflow:hidden}
 #dVid.v{--w:max(300px,min(520px,calc(100vw - 24px),calc((100dvh - 170px)*9/16)))}
@@ -302,7 +293,7 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
 </div></section>
 
 <section class="sec club" id="club"><div class="wrap">
-  <div class="join"><h2>¿Listo para rodar<br>con el club?</h2><button class="btn" data-ride data-tipo="miembro">Quiero ser miembro</button></div>
+  <div class="join"><h2>¿Listo para rodar<br>con el club?</h2><button class="btn" data-ride>Quiero ser miembro</button></div>
 </div></section>
 </main>
 
@@ -311,39 +302,23 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
     <div><img src="logo-mclp.png" alt="Logo MotoClub La Paz" width="720" height="585"><p>Las rutas de La Paz se ruedan con el club. Nunca salgas solo a la montaña.</p></div>
     <div><h4>Rodar</h4><a href="#modalidades">Modalidades</a><a href="#experiencias">Experiencias</a></div>
     <div><h4>Comunidad</h4><a href="#albumes">Álbumes</a><a href="#videos">Videos</a><a href="#club">Hazte miembro</a></div>
-    <div><h4>Contacto</h4><a href="https://wa.me/">WhatsApp</a><a href="https://www.youtube.com/">YouTube</a><a href="https://www.instagram.com/motoclub_lapaz">Instagram</a><a href="https://www.tiktok.com/@johan_alvarado_o">TikTok</a><a href="https://www.facebook.com/">Facebook</a></div>
+    <div><h4>Contacto</h4><a href="https://whatsapp.com/channel/0029VbA1urkHQbS6B2eZZt1u">WhatsApp</a><a href="https://www.youtube.com/">YouTube</a><a href="https://www.instagram.com/motoclub_lapaz">Instagram</a><a href="https://www.tiktok.com/@johan_alvarado_o">TikTok</a><a href="https://www.facebook.com/">Facebook</a></div>
   </div>
   <div class="fb"><span>© <span id="yr"></span> MotoClub La Paz. La Paz, Bolivia.</span>
     <div class="soc">
       <a href="https://www.instagram.com/motoclub_lapaz" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3Zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg></a>
       <a href="https://www.youtube.com/" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M22 8s-.2-1.6-.8-2.3c-.8-.8-1.7-.8-2.1-.9C16.2 4.6 12 4.6 12 4.6s-4.2 0-7.1.2c-.4.1-1.3.1-2.1.9C2.2 6.4 2 8 2 8s-.2 1.9-.2 3.8v1.7c0 1.9.2 3.8.2 3.8s.2 1.6.8 2.3c.8.8 1.9.8 2.4.9 1.7.2 6.8.2 6.8.2s4.2 0 7.1-.2c.4-.1 1.3-.1 2.1-.9.6-.7.8-2.3.8-2.3s.2-1.9.2-3.8v-1.7C22.2 9.9 22 8 22 8ZM9.9 15.1V8.9l5.4 3.1-5.4 3.1Z"/></svg></a>
-      <a href="https://wa.me/" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Z"/></svg></a>
+      <a href="https://whatsapp.com/channel/0029VbA1urkHQbS6B2eZZt1u" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Z"/></svg></a>
       <a href="https://www.tiktok.com/@johan_alvarado_o" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16 3c.3 2.2 1.7 3.7 4 4v3c-1.5 0-2.9-.4-4-1.1V15a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3V3h3Z"/></svg></a>
     </div>
   </div>
 </footer>
 
 <dialog id="dRide" aria-labelledby="rideT">
-  <form id="rideForm" method="dialog">
-    <div class="mtop"><h2 id="rideT" style="font-size:26px">Rueda con nosotros</h2><button type="button" class="x" data-close aria-label="Cerrar">×</button></div>
-    <p class="note" style="margin-top:8px">Cuéntanos de ti y te respondemos para ver en qué salida puedes acompañarnos.</p>
-    <label>¿Qué te interesa?</label>
-    <div class="seg">
-      <label><input type="radio" name="tipo" value="grupo" checked>Salida del club<small>Unirme a una fecha programada</small></label>
-      <label><input type="radio" name="tipo" value="coordinada">Visita coordinada<small>Otra fecha o con amigos</small></label>
-    </div>
-    <label for="rDisc">Modalidad</label><select id="rDisc"><option>Nivel 1 · Big Trail / Touring</option><option>Nivel 2 · Adventure</option><option>Nivel 3 · Trail / Rally</option><option>Nivel 4 · Enduro Técnico</option><option>Nivel 5 · Hard Enduro</option></select>
-    <label for="rMoto">Tu moto y experiencia</label><input id="rMoto" placeholder="Ej.: KTM 350 EXC, 4 años en enduro">
-    <label for="rFecha">¿Cuándo estarás en La Paz?</label><input id="rFecha" placeholder="Ej.: del 10 al 15 de marzo">
-    <label for="rName">Nombre</label><input id="rName" autocomplete="name">
-    <label for="rCont">WhatsApp o correo</label><input id="rCont" autocomplete="email">
-    <div style="margin-top:22px"><button class="btn" type="submit">Preparar mensaje</button></div>
-  </form>
-  <div class="done" id="rideDone">
-    <div class="mtop"><h2 style="font-size:24px">Tu mensaje está listo</h2><button type="button" class="x" data-close aria-label="Cerrar">×</button></div>
-    <p class="note" style="margin-top:8px">Cuando el club tenga su número, este botón abrirá WhatsApp con el texto. Por ahora puedes copiarlo.</p>
-    <pre id="rideTxt"></pre>
-    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="copyRide" type="button">Copiar mensaje</button><a class="btn gh" href="https://wa.me/">Abrir WhatsApp</a></div>
+  <div class="ride">
+    <div class="mtop"><h2 id="rideT">Rueda con nosotros</h2><button type="button" class="x" data-close aria-label="Cerrar">×</button></div>
+    <p>¿Quieres rodar con nosotros? Únete a nuestro canal de WhatsApp. Ahí publicamos las convocatorias a las distintas rutas de todas las modalidades.</p>
+    <a class="btn" href="https://whatsapp.com/channel/0029VbA1urkHQbS6B2eZZt1u" target="_blank" rel="noopener">Unirme al canal de WhatsApp</a>
   </div>
 </dialog>
 
@@ -407,7 +382,7 @@ const dgo=i=>{const d=DS[i],[l,n]=d.n.split(' · ');
  $('dArt').classList.toggle('vid',!!d.vid);$('dP').classList.toggle('full',!!d.full);$('dP').classList.toggle('alto',!!d.alto);
  $('dArt').innerHTML=d.vid?`<video src="fotos/${d.f}.mp4" poster="fotos/${d.f}.jpg" muted loop playsinline preload="none" aria-label="Video de ${d.n}, visto desde la moto"></video>`:`<img src="fotos/${d.f}.jpg" alt="${d.n}" style="object-position:50% ${d.y}%">`;
  dio.disconnect();const v=$('dArt').querySelector('video');if(v){v.muted=true;if(RM==='auto')v.controls=true;else dio.observe(v)}
- $('dI').innerHTML=`<p class="lv">${l}</p><h3>${n}</h3><h4>Terreno</h4><p>${esc(d.t)}</p>${d.p?`<p>Pendiente: ${d.p}.</p>`:''}<h4>Motos aptas</h4><p>${d.m} Por ejemplo:</p><ul>${d.e.map(x=>`<li>${x}</li>`).join('')}</ul>${d.v?`<p class="av2">${d.v}</p>`:''}<button class="btn" data-ride data-disc="${d.n}">Rueda con nosotros</button>`};
+ $('dI').innerHTML=`<p class="lv">${l}</p><h3>${n}</h3><h4>Terreno</h4><p>${esc(d.t)}</p>${d.p?`<p>Pendiente: ${d.p}.</p>`:''}<h4>Motos aptas</h4><p>${d.m} Por ejemplo:</p><ul>${d.e.map(x=>`<li>${x}</li>`).join('')}</ul>${d.v?`<p class="av2">${d.v}</p>`:''}<button class="btn" data-ride>Rueda con nosotros</button>`};
 $('dT').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)dgo(+b.dataset.d)});
 $('dT').addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(k){e.preventDefault();const i=(+document.activeElement.dataset.d+k+5)%5;dgo(i);$('dT').children[i].focus()}});
 dgo(0);
@@ -438,11 +413,11 @@ $('reels').addEventListener('click',e=>{const a=e.target.closest('[data-tk]');if
  ver(e,t,'TikTok de Johan Alvarado',`${TKU}/video/${id}`,'TikTok',true,`https://www.tiktok.com/player/v1/${id}?autoplay=1&loop=1&description=0&rel=0`)});
 
 /* experiencias destacadas */
-$('exps').innerHTML=EX.slice(1,4).map((e,i)=>`<article class="cut"><div class="im"><img src="fotos/${['dic-1','enero-1','enduro-4'][i]}-m.jpg" alt="" loading="lazy">${pill(e.k)}<span class="tg">${e.d}</span></div><div class="bd"><h3>${e.n}</h3><div class="mt"><span>⏱ <b>${e.t}</b></span><span>▲ <b>${e.a}</b> m</span></div><p>${e.x}</p><button class="go" data-ride data-exp="${esc(e.n)}" data-disc="${esc(e.d)}">Quiero ir →</button></div></article>`).join('');
+$('exps').innerHTML=EX.slice(1,4).map((e,i)=>`<article class="cut"><div class="im"><img src="fotos/${['dic-1','enero-1','enduro-4'][i]}-m.jpg" alt="" loading="lazy">${pill(e.k)}<span class="tg">${e.d}</span></div><div class="bd"><h3>${e.n}</h3><div class="mt"><span>⏱ <b>${e.t}</b></span><span>▲ <b>${e.a}</b> m</span></div><p>${e.x}</p><button class="go" data-ride>Quiero ir →</button></div></article>`).join('');
 
 /* albumes: para agregar uno, sube las fotos a fotos/ (nombre.jpg y nombre-m.jpg de 720 px) y suma una linea */
 const ALB=[
- {n:'Gran rodada grupal',f:'Mayo 2026',c:'mayo-3',p:['mayo-1','mayo-2','mayo-3','mayo-4']},
+ {n:'EDA 2026',f:'Mayo 2026',c:'mayo-3',p:['mayo-1','mayo-2','mayo-3','mayo-4']},
  {n:'Enduro en la montaña',f:'Marzo a octubre 2026',c:'nieve-1',p:['nieve-1','enduro-1','enduro-2','enduro-3','enduro-4','enduro-5','enduro-6']},
  {n:'Adventure entre valles',f:'Enero 2026',c:'enero-1',p:['enero-1','enero-2','enero-3']},
  {n:'Ruta adventure de fin de año',f:'Diciembre 2025',c:'dic-1',p:['dic-1','dic-2','dic-3']},
@@ -462,20 +437,9 @@ dA.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(
 /* modales */
 const dR=$('dRide');
 const open=d=>{try{d.showModal()}catch(e){d.setAttribute('open','')}};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-ride]');if(b){e.preventDefault();$('rideForm').style.display='';$('rideDone').style.display='none';
-  if(b.dataset.tipo&&b.dataset.tipo!=='miembro'){const r=document.querySelector(`input[name=tipo][value=${b.dataset.tipo}]`);if(r)r.checked=true}
-  if(b.dataset.disc)$('rDisc').value=b.dataset.disc;
-  dR.dataset.exp=b.dataset.exp||'';dR.dataset.miembro=b.dataset.tipo==='miembro'?'1':'';
-  $('rideT').textContent=b.dataset.tipo==='miembro'?'Quiero ser miembro':'Rueda con nosotros';open(dR)}
+document.addEventListener('click',e=>{if(e.target.closest('[data-ride]')){e.preventDefault();open(dR)}
   const c=e.target.closest('[data-close]');if(c)c.closest('dialog').close()});
-for(const d of [dR])d.addEventListener('click',e=>{if(e.target===d)d.close()});
-$('rideForm').addEventListener('submit',e=>{e.preventDefault();
-  const t=document.querySelector('input[name=tipo]:checked').value;
-  const L=[`Hola MotoClub La Paz, soy ${$('rName').value||'(nombre)'}.`,dR.dataset.miembro?'Me gustaría ser miembro del club.':(t==='grupo'?'Me gustaría acompañarlos en una salida del club.':'Me gustaría coordinar una visita para rodar con ustedes.'),dR.dataset.exp?`Me interesa la experiencia: ${dR.dataset.exp}.`:'',`Modalidad: ${$('rDisc').value}.`,$('rMoto').value?`Moto y experiencia: ${$('rMoto').value}.`:'',$('rFecha').value?`Fechas: ${$('rFecha').value}.`:'',$('rCont').value?`Contacto: ${$('rCont').value}.`:''];
-  $('rideTxt').textContent=L.filter(Boolean).join('\n');$('rideForm').style.display='none';$('rideDone').style.display='block'});
-$('copyRide').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('rideTxt').textContent);$('copyRide').textContent='Copiado'}catch(e){$('copyRide').textContent='Selecciona el texto para copiarlo'}});
-
-
+dR.addEventListener('click',e=>{if(e.target===dR)dR.close()});
 }
 </script>
 </body>
