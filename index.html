@@ -247,11 +247,10 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
 .r3t [aria-pressed=true]::after{transform:none}.r3t [aria-pressed=true] img{opacity:1}
 .r3t button:focus-visible{outline-offset:-3px}
 @media(hover:hover){.r3t button:hover img{opacity:1}}
-.r3 .warn a{color:var(--or2);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:900px){.r3g{grid-template-columns:minmax(0,1fr)}.r3s{aspect-ratio:1/1;max-height:70svh;width:100%}.r3i dl{margin:14px 0 10px}.r3i .pfl{height:48px;margin-bottom:16px}
 .r3t{display:flex;overflow-x:auto;scrollbar-width:none;margin-right:calc(max(4vw,16px)*-1);padding-right:max(4vw,16px)}.r3t::-webkit-scrollbar{display:none}.r3t button{flex:0 0 136px}}
 @media(prefers-reduced-motion:reduce){.r3 *{transition:none!important}}
-.r3 [hidden]{display:none!important}.r3t button{padding:0}.r3 .warn svg{flex:none}
+.r3 [hidden]{display:none!important}.r3t button{padding:0}
 @media(min-width:901px){.r3s{min-height:100%}}
 /* marcador del club: rutas listas y por explorar. Animado al llegar a el; sin zonas ni ubicaciones (web publica) */
 #mk{--v:#c48bff;margin-top:34px}#mk .mc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -329,8 +328,6 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
     <div class="r3i"><div id="r3i" aria-live="polite" style="width:100%"></div><button class="btn" id="r3g">Recorrer la ruta</button></div>
   </div>
   <div class="r3t" id="r3t"></div>
-  <div class="warn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f86506" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-  <div><b>El relieve y el trazado están alterados a propósito.</b> Son rutas exigentes y no queremos que alguien vaya solo. El lugar y el recorrido reales están en el <a href="miembros/">mapa de miembros</a>.</div></div>
 </div></section>
 
 <section id="acomp" class="sec" style="background:var(--b1);border-top:1px solid var(--line)"><div class="wrap">
@@ -542,8 +539,8 @@ if(!quieto){const o=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting)
  ['Zetas del Jilacata',5,'5 km','700 m','45%','Zetas cerradas y una subida que no afloja. De las que se cuentan después.',1],
  ['Sendero de la Serpiente',4,'1,5 km','350 m','37%','Pura subida en sendero angosto. Más de la mitad pasa del 25% de pendiente.',3],
  ['Árbol Torcido',4,'5 km','600 m','35%','Larga y constante. Aquí se nota quién sabe cuidar el embrague y las piernas.',4],
- ['Balcones de altura',3,'30 km','1.600 m','37%','Larga y rápida, de mirador en mirador. Para el que quiere rodar en serio y mirar lejos.',7],
- ['Chullpares Achocalla',2,'14 km','850 m','29%','Sube y baja por camino ancho, con algún tramo empinado. Para motos grandes y ganas de paisaje.',6]],
+ ['Miradores del altiplano',3,'30 km','1.600 m','37%','Larga y rápida, de mirador en mirador. Para el que quiere rodar en serio y mirar lejos.',7],
+ ['Chullpares',2,'14 km','850 m','29%','Sube y baja por camino ancho, con algún tramo empinado. Para motos grandes y ganas de paisaje.',6]],
 NV={2:['N2 Adventure','#43b649','#2c8436'],3:['N3 Trail / Rally','#2d8cf0','#1f6fc4'],4:['N4 Enduro Técnico','#ff8a00','#c65000'],5:['N5 Hard Enduro','#e53935','#d32f2f']},
 DIR='relieves/',M=192,NP=320,quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,S=$('r3s'),C=$('r3c'),go=$('r3g'),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 let gl=C.getContext('webgl',{antialias:true,alpha:false}),cur=0,R=null,vis=false,raf=0,az=.6,pi=.62,di=1.85,va=0,solo=!quieto,tour=-1,ot=.6,prev=0,cam=null,suave=null,W=0,H=0,pide=0;
