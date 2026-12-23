@@ -84,8 +84,10 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-tra
 .inf li{background:#ffffff14;color:#fff;padding:5px 11px;font-size:15px}
 .inf .av2{margin-top:18px;padding:12px 16px;background:#ffffff0d;border:1px solid #ffffff2a;color:#fff;font-weight:600}
 .inf .btn{margin-top:26px}
-@media(max-width:860px){.dp,.dp.full,.dp.alto{grid-template-columns:minmax(0,1fr);gap:24px}.dp .art:not(.vid){height:62vw;max-height:420px}
-.dt{grid-template-columns:minmax(0,1fr);gap:6px}.dt button{border-top:0;border-left:6px solid var(--c);flex-direction:row;align-items:center;min-height:46px;padding:8px 12px;gap:12px}.dt small{width:54px;flex:none}}
+/* celular: misma vista que en compu, 5 pestanas en fila y video al lado del texto; la foto apaisada (full) va arriba, entera */
+@media(max-width:860px){.dt{gap:clamp(4px,1vw,8px);margin:22px 0 24px}.dt button{padding:9px clamp(4px,1.2vw,10px);min-height:66px;min-width:0}.dt small{font-size:12px}.dt b{font-size:clamp(7.5px,2.4vw,15px);letter-spacing:-.02em;line-height:1.2;margin-top:2px}
+.dp,.dp.alto{grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:clamp(14px,3.5vw,32px)}.dp.full{grid-template-columns:minmax(0,1fr);gap:22px}.dp:not(.full) .art{position:sticky;top:78px}}
+@media(max-width:560px){.inf h3{font-size:clamp(19px,5.6vw,26px);line-height:1.1}.inf .lv{font-size:14px}.inf h4{margin:16px 0 4px;font-size:15px}.inf p{font-size:14px;line-height:1.5}.inf ul{gap:6px;margin-top:10px}.inf li{font-size:13px;padding:4px 8px}.inf .av2{padding:9px 11px;margin-top:14px}.inf .btn{margin-top:18px;padding:10px 14px;letter-spacing:.05em;font-size:12px}}
 
 /* incluye */
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
