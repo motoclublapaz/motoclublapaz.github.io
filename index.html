@@ -37,16 +37,18 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-tra
 .pill{display:inline-block;font:700 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;color:#fff}
 
 /* nav */
-.nav{position:fixed;inset:0 0 auto;z-index:40;height:92px;transition:height .2s;background:#0a0a0af7;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 max(4vw,16px)}
-.nav.sm{height:62px}
+.nav{position:absolute;inset:0 0 auto;z-index:40;height:108px;display:flex;align-items:center;padding:0 max(4vw,16px)}
+/* sobre el video va transparente; pasada la portada queda fija, chica y translucida */
+.nav.sm{position:fixed;height:62px;background:#0a0a0a99;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:baja .25s ease-out}
+@keyframes baja{from{translate:0 -100%}}
 .logo{position:absolute;left:max(4vw,16px);top:50%;translate:0 -50%;z-index:2}
-.logo img{height:80px;width:auto;max-width:none;transition:height .2s}
+.logo img{height:88px;width:auto;max-width:none}
 .nav.sm .logo img{height:52px}
 .links{display:flex;gap:30px;margin:0 auto 0 clamp(120px,14vw,200px)}
-.links a{font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ffffff73;padding:18px 0}
-.links a:hover,.links a.on{color:#fff}
+.links a{font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ffffffd9;padding:18px 0;text-shadow:0 1px 6px #000b}
+.links a:hover,.links a.on{color:#fff}.links a.on{box-shadow:inset 0 -2px var(--or);padding-bottom:8px;margin-bottom:10px}
 .right{display:flex;gap:10px;align-items:center;margin-left:auto}
-.sq{display:grid;place-items:center;width:46px;height:38px;background:#ffffff12;color:#fff;font:700 13px Inter,sans-serif;letter-spacing:.08em;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.sq{display:grid;place-items:center;width:46px;height:38px;background:#0a0a0a8c;color:#fff;font:700 13px Inter,sans-serif;letter-spacing:.08em;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
 .right .btn{min-height:38px;padding:8px 24px}
 @media(max-width:1120px){.links{display:none}}
 @media(max-width:520px){.right .btn{padding:8px 14px;letter-spacing:.06em}.sq.lang{display:none}.nav{height:76px}.logo img{height:64px}}
@@ -188,22 +190,15 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
 .soc svg{width:17px;height:17px;fill:currentColor}
 @media(max-width:800px){.fc{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:460px){.fc{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.nav,.logo img{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.nav.sm{animation:none}}
 /* fotos */
 .intro>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%}
 .intro>.hbg{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);max-width:none;object-fit:cover;filter:blur(30px) brightness(.45)}
-.intro>video{position:absolute;left:50%;top:92px;height:calc(100% - 92px);width:auto;aspect-ratio:9/16;translate:-50% 0;object-fit:cover;box-shadow:0 0 80px #000c}
+.intro>video{position:absolute;left:50%;top:0;height:100%;width:auto;aspect-ratio:9/16;translate:-50% 0;object-fit:cover;box-shadow:0 0 80px #000c}
 @media(max-aspect-ratio:4/5){.intro>video{left:0;top:0;width:100%;height:100%;translate:none;box-shadow:none}}
-.intro .dim{background:linear-gradient(#0009,#0000 34%,#0000 62%,#0a0a0a)}
+.intro .dim{background:linear-gradient(#000a,#0004 16%,#0000 34%,#0000 80%,#0a0a0a)}
 .lp{position:absolute;right:max(8vw,16px);top:max(128px,17%);font-size:clamp(56px,9.5vw,140px);line-height:.9;color:#0000;-webkit-text-stroke:2px #fff;pointer-events:none}
 @media(max-width:700px){.lp{right:auto;left:16px;top:98px;font-size:68px}}
-.mods{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.6vw,26px);padding:90px max(4vw,16px) clamp(24px,4vh,44px);background:linear-gradient(#0a0a0a00,#0a0a0ad9 48%)}
-.mods a{border-top:5px solid var(--c);padding-top:12px;color:#fff}
-.mods small{display:block;font:600 14px Inter,sans-serif;color:#ffffffd0;margin-bottom:4px}
-.mods b{display:block;font:400 clamp(17px,1.75vw,28px)/1.12 "Russo One",sans-serif;text-transform:uppercase;letter-spacing:.02em}
-@media(hover:hover){.mods a:hover b{color:var(--or2)}}
-@media(max-width:760px){.mods{grid-template-columns:minmax(0,1fr);gap:0;padding:70px 16px 20px;background:linear-gradient(#0a0a0a00,#0a0a0ad9 34%)}
-.mods a{border-top:0;border-left:5px solid var(--c);padding:0 0 0 12px;margin-top:8px;min-height:36px;display:flex;align-items:center;gap:12px}.mods small{margin:0;flex:none;width:54px}.mods b{font-size:19px}}
 .reels a>img,.exps .im>img,.dp .art img{width:100%;height:100%;object-fit:cover}
 /* albumes */
 .alb{background:#0d0d0d;border-top:1px solid var(--line)}
@@ -250,7 +245,6 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
   <video id="hv" src="fotos/portada.mp4" poster="fotos/portada-video.jpg" autoplay muted loop playsinline preload="auto" aria-label="Video aéreo de los pilotos del MotoClub La Paz reunidos con sus motos en la montaña"></video>
   <div class="dim"></div>
   <h1 class="lp">La Paz</h1>
-  <nav class="mods" id="mods" aria-label="Modalidades del club"></nav>
 </section>
 
 <section class="sec dsc" id="modalidades"><div class="wrap">
@@ -370,7 +364,7 @@ const DIF={gris:['#7d8a96','N1 Big Trail'],verde:['#3fae4a','N2 Adventure'],azul
 const pill=k=>`<span class="pill" style="background:${DIF[k][0]}${k==='negro'?';outline:1px solid #fff4':''}">${DIF[k][1]}</span>`;
 $('yr').textContent=new Date().getFullYear();
 {const v=$('hv');if(v&&matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause()}}
-const nav=$('nav');addEventListener('scroll',()=>nav.classList.toggle('sm',scrollY>60),{passive:true});
+const nav=$('nav');addEventListener('scroll',()=>nav.classList.toggle('sm',scrollY>$('inicio').offsetHeight-90),{passive:true});
 
 /* experiencias (sin ubicaciones) */
 const EX=[
@@ -414,10 +408,6 @@ const dgo=i=>{const d=DS[i],[l,n]=d.n.split(' · ');
 $('dT').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)dgo(+b.dataset.d)});
 $('dT').addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(k){e.preventDefault();const i=(+document.activeElement.dataset.d+k+5)%5;dgo(i);$('dT').children[i].focus()}});
 dgo(0);
-/* las 5 modalidades en la portada; al tocar una se abre su ficha */
-$('mods').innerHTML=DS.map((d,i)=>{const [l,n]=d.n.split(' · ');return `<a href="#modalidades" data-m="${i}" style="--c:${DIF[['gris','verde','azul','naranja','rojo'][i]][0]}"><small>${l}</small><b>${n}</b></a>`}).join('');
-$('mods').addEventListener('click',e=>{const a=e.target.closest('[data-m]');if(a)dgo(+a.dataset.m)});
-
 /* incluye */
 const IC={casco:'<path d="M4 15a8 8 0 0 1 16 0v3H4z"/><path d="M4 15h10"/>',moto:'<circle cx="6" cy="16" r="3"/><circle cx="18" cy="16" r="3"/><path d="M6 16l4-6h5l3 6M12 10l-1-3h3"/>',monte:'<path d="M3 20l6-10 4 6 2-3 6 7z"/><path d="M8 12l1-2 1 2"/>',nivel:'<path d="M3 20l5-6 4 3 8-10"/><path d="M14 7h6v6"/>',grupo:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c1-4 3.5-6 6-6s5 2 6 6M14 20c.5-3 2-4.5 3-4.5s3 1.5 4 4.5"/>',cam:'<rect x="3" y="7" width="13" height="10" rx="1"/><path d="M16 11l5-3v8l-5-3"/>'};
 const TI=[['casco','Equipo y seguridad','Te decimos qué equipo llevar y revisamos juntos que estés listo.'],['moto','Lista para la altura','Consejos para preparar la moto sobre los 4.000 metros.'],['monte','Joyas de La Paz','Cordillera, altiplano y valles que el club conoce bien.'],['grupo','En grupo','Un piloto abre y otro cierra. Nadie se queda atrás.'],['nivel','Rodar y aprender','Técnica compartida en el camino, para todos los niveles.'],['cam','Recuerdo de la salida','Fotos y videos de la jornada en las redes del club.']];
