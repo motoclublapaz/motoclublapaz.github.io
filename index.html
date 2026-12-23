@@ -112,12 +112,18 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-tra
 
 /* videos */
 .yt{background:#040404}
-.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.vids a{position:relative;aspect-ratio:16/10;overflow:hidden;display:block}
-.vids svg{width:100%;height:100%}
+.vids{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 14px}
+.vids a{display:block}
+.vids .th{position:relative;display:block;aspect-ratio:3/5;overflow:hidden;background:#111}
+.vids img{width:100%;height:100%;object-fit:cover;transition:scale .3s ease-out}
 .vids .pl{position:absolute;left:50%;top:50%;translate:-50% -50%;width:56px;height:40px;background:var(--or);display:grid;place-items:center;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
-.vids .vt{position:absolute;left:14px;top:12px;font:400 clamp(20px,2.4vw,30px)/1 "Russo One",sans-serif;text-transform:uppercase;color:#fff;text-shadow:0 2px 10px #000}
-@media(max-width:800px){.vids{grid-template-columns:1fr}}
+.vids .pl svg{width:16px;height:16px}
+.vids .du{position:absolute;right:8px;bottom:8px;background:#000c;color:#fff;font-size:13px;font-weight:600;padding:2px 7px}
+.vids b{display:block;margin-top:12px;font:400 17px/1.2 "Russo One",sans-serif;text-transform:uppercase;color:#fff}
+.vids small{display:block;margin-top:4px;font-size:14px;color:var(--mute)}
+@media(hover:hover){.vids a:hover img{scale:1.04}.vids a:hover b{color:var(--or2)}}
+@media(max-width:1000px){.vids{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* eventos */
 .ev{background:var(--b2)}
@@ -235,11 +241,10 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
 @media(hover:hover){.mods a:hover b{color:var(--or2)}}
 @media(max-width:760px){.mods{grid-template-columns:minmax(0,1fr);gap:0;padding:70px 16px 20px;background:linear-gradient(#0a0a0a00,#0a0a0ad9 34%)}
 .mods a{border-top:0;border-left:5px solid var(--c);padding:0 0 0 12px;margin-top:8px;min-height:36px;display:flex;align-items:center;gap:12px}.mods small{margin:0;flex:none;width:54px}.mods b{font-size:19px}}
-.vs img,.svc a>img,.vids a>img,.reels a>img,.exps .im>img,.stage .art img{width:100%;height:100%;object-fit:cover}
+.vs img,.svc a>img,.reels a>img,.exps .im>img,.stage .art img{width:100%;height:100%;object-fit:cover}
 .svc a>img{position:absolute;inset:0}
-.svc a::before,.vids a::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#0000 15%,#000c 62%,#000e)}
-.vids a::before{background:linear-gradient(#000a,#0000 60%)}
-.svc .t,.svc .ar,.vids .vt,.vids .pl{z-index:2}
+.svc a::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#0000 15%,#000c 62%,#000e)}
+.svc .t,.svc .ar{z-index:2}
 .stage .art{height:clamp(220px,34vw,400px)}
 .hfoto{margin-top:26px;aspect-ratio:3/2;overflow:hidden}.hfoto img{width:100%;height:100%;object-fit:cover}
 /* albumes */
@@ -333,9 +338,9 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
   <div class="hd"><div><h2>Nuestras aventuras</h2><p class="lead">Fotos de las salidas del club. Toca un álbum para verlo completo.</p></div></div>
   <div class="albs" id="albs"></div>
 </div></section>
-<section class="sec yt"><div class="wrap">
+<section class="sec yt" id="videos"><div class="wrap">
   <div class="eb">Vive la aventura</div>
-  <div class="hd"><div><h2>Míranos en YouTube</h2><p class="lead">Salidas del club, entrenamientos y retos en la montaña. Canal por definir.</p></div></div>
+  <div class="hd"><div><h2>Míranos en YouTube</h2><p class="lead">Salidas del club y retos en la montaña. Toca un video para verlo.</p></div></div>
   <div class="vids" id="vids"></div>
 </div></section>
 
@@ -500,7 +505,9 @@ $('tiles').innerHTML=TI.map(([i,h,p])=>`<article class="cut"><div class="ico"><s
 
 /* escenas para miniaturas */
 const scene=(sky,g,h,seed)=>`<svg viewBox="0 0 400 ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="${h}" fill="${sky}"/><path d="M0 ${h*.55} L${80+seed*15} ${h*.3} L${160} ${h*.48} L${250-seed*10} ${h*.22} L${330} ${h*.45} L400 ${h*.35} V${h} H0Z" fill="${g}" opacity=".8"/><path d="M${240-seed*10} ${h*.26} L${250-seed*10} ${h*.22} L${262-seed*10} ${h*.28}Z" fill="#fff"/><path d="M0 ${h*.8} C130 ${h*.7} 260 ${h*.85} 400 ${h*.74} V${h} H0Z" fill="#1b1b1b"/></svg>`;
-$('vids').innerHTML=[['Salida de enduro','#f86506','#3c3c3c'],['Únete al club','#ff8a2a','#4a4a4a'],['Hermoso pero duro','#c24d00','#2b2b2b']].map(([t,a,b],i)=>`<a class="cut" href="https://www.youtube.com/"><img src="fotos/${['mayo-3','amigos-3','enduro-1'][i]}-m.jpg" alt="" loading="lazy"><span class="vt">${t}</span><span class="pl"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></span></a>`).join('');
+/* videos: id de YouTube, titulo (sin nombres de rutas ni lugares), fecha, duracion; miniatura fotos/yt-N.jpg */
+const YT=[['3od0FqSaBvw','Enduro de Altura, día 1','2026','18:27'],['0pIPHxL-2nw','Enduro de Altura, día 2','2026','24:31'],['3D3IUTVJv90','Zetas de enduro','Octubre 2025','3:17'],['cKtRm1_-sDQ','Ruta de enduro','Septiembre 2025','5:41'],['AkiLWYt3Boo','Salida del club','Julio 2025','1:55'],['MXWhDSDMrsA','Bajada de zetas','Junio 2025','4:06']];
+$('vids').innerHTML=YT.map(([id,t,f,m],i)=>`<a href="https://youtu.be/${id}" target="_blank" rel="noopener" aria-label="Ver en YouTube: ${t}, ${f}"><span class="th cut"><img src="fotos/yt-${i+1}.jpg" alt="" width="480" height="800" loading="lazy"><span class="pl"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></span><span class="du">${m}</span></span><b>${t}</b><small>${f}</small></a>`).join('');
 $('reels').innerHTML=[['#ffc58f','#555'],['#f86506','#333'],['#ff8a2a','#4a4a4a'],['#c24d00','#2b2b2b']].map(([a,b],i)=>`<a class="cut" href="https://www.tiktok.com/" aria-label="Video del club en TikTok"><img src="fotos/${['nieve-1','enduro-2','dic-2','enduro-6'][i]}-m.jpg" alt="" loading="lazy"><span class="pl"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#111"/></svg></span></a>`).join('');
 
 /* eventos */
