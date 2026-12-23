@@ -96,7 +96,8 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-tra
 .ico svg{width:24px;height:24px;stroke:var(--or);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tiles h3{margin-bottom:10px}.tiles p{color:var(--mute)}
 @media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.tiles{grid-template-columns:1fr}}
+/* celular: solo icono y titulo, en dos columnas, para que ocupe poco */
+@media(max-width:560px){.tiles{gap:8px;margin-top:20px!important}.tiles article{display:flex;align-items:center;gap:10px;padding:10px;min-height:60px}.tiles .ico{width:36px;height:36px;margin:0;flex:none}.tiles .ico svg{width:19px;height:19px}.tiles h3{margin:0;font-size:clamp(11px,3.55vw,14px);letter-spacing:0;line-height:1.15;min-width:0}.tiles p{display:none}#acomp{padding-top:36px;padding-bottom:36px}}
 
 /* videos */
 .yt{background:#040404}
@@ -258,7 +259,7 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
   </div>
 </div></section>
 
-<section class="sec" style="background:var(--b1);border-top:1px solid var(--line)"><div class="wrap">
+<section id="acomp" class="sec" style="background:var(--b1);border-top:1px solid var(--line)"><div class="wrap">
   <div class="eb">El club</div>
   <h2>Cómo te acompañamos</h2>
   <p class="lead">Salidas para todos los niveles en La Paz. Tú traes tu moto, nosotros conocemos la montaña.</p>
@@ -310,11 +311,11 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
     <div><img src="logo-mclp.png" alt="Logo MotoClub La Paz" width="720" height="585"><p>Las rutas de La Paz se ruedan con el club. Nunca salgas solo a la montaña.</p></div>
     <div><h4>Rodar</h4><a href="#modalidades">Modalidades</a><a href="#experiencias">Experiencias</a></div>
     <div><h4>Comunidad</h4><a href="#albumes">Álbumes</a><a href="#videos">Videos</a><a href="#club">Hazte miembro</a></div>
-    <div><h4>Contacto</h4><a href="https://wa.me/">WhatsApp</a><a href="https://www.youtube.com/">YouTube</a><a href="https://www.instagram.com/">Instagram</a><a href="https://www.tiktok.com/@johan_alvarado_o">TikTok</a><a href="https://www.facebook.com/">Facebook</a></div>
+    <div><h4>Contacto</h4><a href="https://wa.me/">WhatsApp</a><a href="https://www.youtube.com/">YouTube</a><a href="https://www.instagram.com/motoclub_lapaz">Instagram</a><a href="https://www.tiktok.com/@johan_alvarado_o">TikTok</a><a href="https://www.facebook.com/">Facebook</a></div>
   </div>
   <div class="fb"><span>© <span id="yr"></span> MotoClub La Paz. La Paz, Bolivia.</span>
     <div class="soc">
-      <a href="https://www.instagram.com/" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3Zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg></a>
+      <a href="https://www.instagram.com/motoclub_lapaz" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3Zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg></a>
       <a href="https://www.youtube.com/" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M22 8s-.2-1.6-.8-2.3c-.8-.8-1.7-.8-2.1-.9C16.2 4.6 12 4.6 12 4.6s-4.2 0-7.1.2c-.4.1-1.3.1-2.1.9C2.2 6.4 2 8 2 8s-.2 1.9-.2 3.8v1.7c0 1.9.2 3.8.2 3.8s.2 1.6.8 2.3c.8.8 1.9.8 2.4.9 1.7.2 6.8.2 6.8.2s4.2 0 7.1-.2c.4-.1 1.3-.1 2.1-.9.6-.7.8-2.3.8-2.3s.2-1.9.2-3.8v-1.7C22.2 9.9 22 8 22 8ZM9.9 15.1V8.9l5.4 3.1-5.4 3.1Z"/></svg></a>
       <a href="https://wa.me/" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Z"/></svg></a>
       <a href="https://www.tiktok.com/@johan_alvarado_o" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16 3c.3 2.2 1.7 3.7 4 4v3c-1.5 0-2.9-.4-4-1.1V15a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3V3h3Z"/></svg></a>
@@ -430,8 +431,8 @@ $('vids').addEventListener('click',e=>{const a=e.target.closest('[data-yt]');if(
  ver(e,t,f,'https://youtu.be/'+id,'YouTube',!!v,`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&hl=es`)});
 dV.addEventListener('close',()=>{$('vP').innerHTML=''});
 dV.addEventListener('click',e=>{if(e.target===dV)dV.close()});
-/* tiktok de Johan: id del video y titulo (sin nombres de rutas ni lugares); portada fotos/tt-N.jpg */
-const TKU='https://www.tiktok.com/@johan_alvarado_o',TK=[['7710055412887833863','Enduro Adventure con el club'],['7703683496253885703','Y no volvimos a esa ruta'],['7702996609436552456','Adventure en la XR 400']];
+/* tiktok de Johan: id del video y titulo (sin nombres de rutas ni lugares); portada fotos/tt-N.jpg, desde la 2. Antes de sumar uno, verlo entero: que no salga un mapa */
+const TKU='https://www.tiktok.com/@johan_alvarado_o',TK=[['7710055412887833863','Enduro Adventure con el club'],['7703683496253885703','Y no volvimos a esa ruta'],['7702996609436552456','Adventure en la XR 400'],['7711531200942263559','Escucha a tu cuerpo']];
 $('reels').innerHTML=TK.map(([id,t],i)=>`<a class="cut" href="${TKU}/video/${id}" target="_blank" rel="noopener" data-tk="${i}" aria-label="Ver video: ${t}"><img src="fotos/tt-${i+2}.jpg" alt="" loading="lazy"><span class="pl"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#111"/></svg></span></a>`).join('');
 $('reels').addEventListener('click',e=>{const a=e.target.closest('[data-tk]');if(!a)return;const [id,t]=TK[+a.dataset.tk];
  ver(e,t,'TikTok de Johan Alvarado',`${TKU}/video/${id}`,'TikTok',true,`https://www.tiktok.com/player/v1/${id}?autoplay=1&loop=1&description=0&rel=0`)});
