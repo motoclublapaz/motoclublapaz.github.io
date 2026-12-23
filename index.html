@@ -431,10 +431,10 @@ $('vids').addEventListener('click',e=>{const a=e.target.closest('[data-yt]');if(
 dV.addEventListener('close',()=>{$('vP').innerHTML=''});
 dV.addEventListener('click',e=>{if(e.target===dV)dV.close()});
 /* tiktok de Johan: id del video y titulo (sin nombres de rutas ni lugares); portada fotos/tt-N.jpg */
-const TKU='https://www.tiktok.com/@johan_alvarado_o',TK=[['7712280244836945160','Rutas con el MotoClub La Paz'],['7710055412887833863','Enduro Adventure con el club'],['7703683496253885703','Y no volvimos a esa ruta'],['7702996609436552456','Adventure en la XR 400']];
-$('reels').innerHTML=TK.map(([id,t],i)=>`<a class="cut" href="${TKU}/video/${id}" target="_blank" rel="noopener" data-tk="${i}" aria-label="Ver video: ${t}"><img src="fotos/tt-${i+1}.jpg" alt="" loading="lazy"><span class="pl"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#111"/></svg></span></a>`).join('');
+const TKU='https://www.tiktok.com/@johan_alvarado_o',TK=[['7710055412887833863','Enduro Adventure con el club'],['7703683496253885703','Y no volvimos a esa ruta'],['7702996609436552456','Adventure en la XR 400']];
+$('reels').innerHTML=TK.map(([id,t],i)=>`<a class="cut" href="${TKU}/video/${id}" target="_blank" rel="noopener" data-tk="${i}" aria-label="Ver video: ${t}"><img src="fotos/tt-${i+2}.jpg" alt="" loading="lazy"><span class="pl"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#111"/></svg></span></a>`).join('');
 $('reels').addEventListener('click',e=>{const a=e.target.closest('[data-tk]');if(!a)return;const [id,t]=TK[+a.dataset.tk];
- ver(e,t,'TikTok de Johan Alvarado',`${TKU}/video/${id}`,'TikTok',true,`https://www.tiktok.com/player/v1/${id}?autoplay=1&description=0&rel=0`)});
+ ver(e,t,'TikTok de Johan Alvarado',`${TKU}/video/${id}`,'TikTok',true,`https://www.tiktok.com/player/v1/${id}?autoplay=1&loop=1&description=0&rel=0`)});
 
 /* experiencias destacadas */
 $('exps').innerHTML=EX.slice(1,4).map((e,i)=>`<article class="cut"><div class="im"><img src="fotos/${['dic-1','enero-1','enduro-4'][i]}-m.jpg" alt="" loading="lazy">${pill(e.k)}<span class="tg">${e.d}</span></div><div class="bd"><h3>${e.n}</h3><div class="mt"><span>⏱ <b>${e.t}</b></span><span>▲ <b>${e.a}</b> m</span></div><p>${e.x}</p><button class="go" data-ride data-exp="${esc(e.n)}" data-disc="${esc(e.d)}">Quiero ir →</button></div></article>`).join('');
