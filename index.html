@@ -56,15 +56,6 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-tra
 .intro{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#111}
 .intro>svg{position:absolute;inset:0;width:100%;height:100%}
 .intro .dim{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,#0000 30%,#000a 100%),linear-gradient(#0000 60%,#0a0a0a)}
-.big{position:absolute;left:0;right:0;top:46%;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:0 max(4vw,16px);pointer-events:none}
-.big div{display:flex;flex-direction:column}
-.big b{font:400 clamp(56px,9.5vw,140px)/.9 "Russo One",sans-serif;color:#fff;text-shadow:0 6px 30px #0007}
-.big .o{color:transparent;-webkit-text-stroke:2px #fff;text-shadow:none}
-.big span{color:var(--or);font:700 clamp(11px,1.15vw,16px) Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;margin-top:12px;white-space:nowrap}
-.big .r{align-items:flex-end;text-align:right}
-@media(max-width:700px){.big{flex-direction:column;top:38%}.big .r{align-items:flex-start;text-align:left}}
-.cue{position:absolute;left:50%;bottom:26px;translate:-50% 0;color:#fff9;font:600 11px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase}
-
 /* trio */
 .trio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr) minmax(0,1fr);border-bottom:1px solid var(--line);background:var(--b1)}
 .trio>div{padding:22px;border-right:1px solid var(--line)}
@@ -235,9 +226,15 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
 .intro>video{position:absolute;left:50%;top:92px;height:calc(100% - 92px);width:auto;aspect-ratio:9/16;translate:-50% 0;object-fit:cover;box-shadow:0 0 80px #000c}
 @media(max-aspect-ratio:4/5){.intro>video{left:0;top:0;width:100%;height:100%;translate:none;box-shadow:none}}
 .intro .dim{background:linear-gradient(#0009,#0000 34%,#0000 62%,#0a0a0a)}
-.intro .big{top:50%}
-@media(max-width:700px),(max-aspect-ratio:4/5){.intro .big{top:100px;flex-direction:column;gap:2px}.intro .big .r{align-items:flex-start;text-align:left}}
-.intro .big span{color:#fff;text-shadow:0 1px 3px #000c,0 2px 14px #000a}
+.lp{position:absolute;right:max(8vw,16px);top:max(128px,17%);font-size:clamp(56px,9.5vw,140px);line-height:.9;color:#0000;-webkit-text-stroke:2px #fff;pointer-events:none}
+@media(max-width:700px){.lp{right:auto;left:16px;top:98px;font-size:68px}}
+.mods{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.6vw,26px);padding:90px max(4vw,16px) clamp(24px,4vh,44px);background:linear-gradient(#0a0a0a00,#0a0a0ad9 48%)}
+.mods a{border-top:5px solid var(--c);padding-top:12px;color:#fff}
+.mods small{display:block;font:600 14px Inter,sans-serif;color:#ffffffd0;margin-bottom:4px}
+.mods b{display:block;font:400 clamp(17px,1.75vw,28px)/1.12 "Russo One",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+@media(hover:hover){.mods a:hover b{color:var(--or2)}}
+@media(max-width:760px){.mods{grid-template-columns:minmax(0,1fr);gap:0;padding:70px 16px 20px;background:linear-gradient(#0a0a0a00,#0a0a0ad9 34%)}
+.mods a{border-top:0;border-left:5px solid var(--c);padding:0 0 0 12px;margin-top:8px;min-height:36px;display:flex;align-items:center;gap:12px}.mods small{margin:0;flex:none;width:54px}.mods b{font-size:19px}}
 .vs img,.svc a>img,.vids a>img,.reels a>img,.exps .im>img,.stage .art img{width:100%;height:100%;object-fit:cover}
 .svc a>img{position:absolute;inset:0}
 .svc a::before,.vids a::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#0000 15%,#000c 62%,#000e)}
@@ -289,11 +286,8 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
   <img class="hbg" src="fotos/portada-video.jpg" alt="">
   <video id="hv" src="fotos/portada.mp4" poster="fotos/portada-video.jpg" autoplay muted loop playsinline preload="auto" aria-label="Video aéreo de los pilotos del MotoClub La Paz reunidos con sus motos en la montaña"></video>
   <div class="dim"></div>
-  <div class="big" aria-label="Modalidades del club">
-    <div><span>Touring · Adventure · Trail</span></div>
-    <div class="r"><span>Enduro · Hard Enduro</span></div>
-  </div>
-  <div class="cue">Desliza</div>
+  <h1 class="lp">La Paz</h1>
+  <nav class="mods" id="mods" aria-label="Modalidades del club"></nav>
 </section>
 
 <section class="trio" id="salidas">
@@ -318,7 +312,7 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
   </div>
 </section>
 
-<section class="sec dsc"><div class="wrap">
+<section class="sec dsc" id="modalidades"><div class="wrap">
   <h2 id="dT"></h2>
   <div class="sub" id="dS"></div>
   <div class="stage"><button id="dPrev" aria-label="Modalidad anterior">‹</button><div class="art cut" id="dArt"></div><button id="dNext" aria-label="Modalidad siguiente">›</button></div>
@@ -495,6 +489,9 @@ const DS=[
 let di=0;const DN=DS.length;
 const dgo=i=>{di=(i+DN)%DN;const d=DS[di];$('dT').textContent='Modalidades del club';$('dS').textContent=d.n+' · '+d.s;$('dArt').innerHTML=`<img src="fotos/${d.f}.jpg" alt="${d.n}" style="object-position:50% ${d.y}%">`;$('dN').textContent=(di+1)+' / '+DN;$('dSpecs').innerHTML=d.sp.map(([a,b])=>`<div><b>${esc(a)}</b><em>${b}</em></div>`).join('')};
 $('dPrev').onclick=()=>dgo(di-1);$('dNext').onclick=()=>dgo(di+1);dgo(0);
+/* las 5 modalidades en la portada; al tocar una se abre su ficha */
+$('mods').innerHTML=DS.map((d,i)=>{const [l,n]=d.n.split(' · ');return `<a href="#modalidades" data-m="${i}" style="--c:${DIF[['gris','verde','azul','naranja','rojo'][i]][0]}"><small>${l}</small><b>${n}</b></a>`}).join('');
+$('mods').addEventListener('click',e=>{const a=e.target.closest('[data-m]');if(a)dgo(+a.dataset.m)});
 
 /* incluye */
 const IC={casco:'<path d="M4 15a8 8 0 0 1 16 0v3H4z"/><path d="M4 15h10"/>',moto:'<circle cx="6" cy="16" r="3"/><circle cx="18" cy="16" r="3"/><path d="M6 16l4-6h5l3 6M12 10l-1-3h3"/>',monte:'<path d="M3 20l6-10 4 6 2-3 6 7z"/><path d="M8 12l1-2 1 2"/>',nivel:'<path d="M3 20l5-6 4 3 8-10"/><path d="M14 7h6v6"/>',grupo:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c1-4 3.5-6 6-6s5 2 6 6M14 20c.5-3 2-4.5 3-4.5s3 1.5 4 4.5"/>',cam:'<rect x="3" y="7" width="13" height="10" rx="1"/><path d="M16 11l5-3v8l-5-3"/>'};
