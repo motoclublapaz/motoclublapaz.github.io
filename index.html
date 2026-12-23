@@ -87,16 +87,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .dp,.dp.alto{grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:clamp(14px,3.5vw,32px)}.dp.full{grid-template-columns:minmax(0,1fr);gap:22px}.dp:not(.full) .art{position:sticky;top:78px}}
 @media(max-width:560px){.inf h3{font-size:clamp(19px,5.6vw,26px);line-height:1.1}.inf .lv{font-size:14px}.inf h4{margin:16px 0 4px;font-size:15px}.inf p{font-size:14px;line-height:1.5}.inf ul{gap:6px;margin-top:10px}.inf li{font-size:13px;padding:4px 8px}.inf .av2{padding:9px 11px;margin-top:14px}.inf .btn{margin-top:18px;padding:10px 14px;letter-spacing:.05em;font-size:12px}}
 
-/* incluye */
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.tiles article{background:var(--b2);padding:30px;border:1px solid var(--line)}
-.ico{width:54px;height:54px;background:#f8650626;display:grid;place-items:center;margin-bottom:30px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}
-.ico svg{width:24px;height:24px;stroke:var(--or);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.tiles h3{margin-bottom:10px}.tiles p{color:var(--mute)}
-@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* celular: solo icono y titulo, en dos columnas, para que ocupe poco */
-@media(max-width:560px){.tiles{gap:8px;margin-top:20px!important}.tiles article{display:flex;align-items:center;gap:10px;padding:10px;min-height:60px}.tiles .ico{width:36px;height:36px;margin:0;flex:none}.tiles .ico svg{width:19px;height:19px}.tiles h3{margin:0;font-size:clamp(11px,3.55vw,14px);letter-spacing:0;line-height:1.15;min-width:0}.tiles p{display:none}#acomp{padding-top:36px;padding-bottom:36px}}
-
 /* videos */
 .yt{background:#040404}
 .vids{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 14px}
@@ -317,13 +307,6 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
   <div class="r3t" id="r3t"></div>
 </div></section>
 
-<section id="acomp" class="sec" style="background:var(--b1);border-top:1px solid var(--line)"><div class="wrap">
-  <div class="eb">El club</div>
-  <h2>Cómo te acompañamos</h2>
-  <p class="lead">Salidas para todos los niveles en La Paz. Tú traes tu moto, nosotros conocemos la montaña.</p>
-  <div class="tiles" id="tiles" style="margin-top:34px"></div>
-</div></section>
-
 <section class="sec alb" id="albumes"><div class="wrap">
   <div class="eb">Álbumes</div>
   <div class="hd"><div><h2>Nuestras aventuras</h2><p class="lead">Fotos de las salidas del club. Toca un álbum para verlo completo.</p></div></div>
@@ -443,11 +426,6 @@ const dgo=i=>{const d=DS[i],[l,n]=d.n.split(' · ');
 $('dT').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)dgo(+b.dataset.d)});
 $('dT').addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(k){e.preventDefault();const i=(+document.activeElement.dataset.d+k+5)%5;dgo(i);$('dT').children[i].focus()}});
 dgo(0);
-/* incluye */
-const IC={casco:'<path d="M4 15a8 8 0 0 1 16 0v3H4z"/><path d="M4 15h10"/>',moto:'<circle cx="6" cy="16" r="3"/><circle cx="18" cy="16" r="3"/><path d="M6 16l4-6h5l3 6M12 10l-1-3h3"/>',monte:'<path d="M3 20l6-10 4 6 2-3 6 7z"/><path d="M8 12l1-2 1 2"/>',nivel:'<path d="M3 20l5-6 4 3 8-10"/><path d="M14 7h6v6"/>',grupo:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c1-4 3.5-6 6-6s5 2 6 6M14 20c.5-3 2-4.5 3-4.5s3 1.5 4 4.5"/>',cam:'<rect x="3" y="7" width="13" height="10" rx="1"/><path d="M16 11l5-3v8l-5-3"/>'};
-const TI=[['casco','Equipo y seguridad','Te decimos qué equipo llevar y revisamos juntos que estés listo.'],['moto','Lista para la altura','Consejos para preparar la moto sobre los 4.000 metros.'],['monte','Joyas de La Paz','Cordillera, altiplano y valles que el club conoce bien.'],['grupo','En grupo','Un piloto abre y otro cierra. Nadie se queda atrás.'],['nivel','Rodar y aprender','Técnica compartida en el camino, para todos los niveles.'],['cam','Recuerdo de la salida','Fotos y videos de la jornada en las redes del club.']];
-$('tiles').innerHTML=TI.map(([i,h,p])=>`<article class="cut"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[i]}</svg></div><h3>${h}</h3><p>${p}</p></article>`).join('');
-
 /* videos: id de YouTube, titulo (sin nombres de rutas ni lugares), fecha, duracion, 1 si es vertical, 2 si YouTube no deja verlo fuera de su sitio (musica con derechos): ese abre YouTube; miniatura fotos/yt-N.jpg */
 const YT=[['3od0FqSaBvw','Enduro de Altura, día 1','2026','18:27',1],['0pIPHxL-2nw','Enduro de Altura, día 2','2026','24:31',1],['3D3IUTVJv90','Zetas de enduro','Octubre 2025','3:17',1],['cKtRm1_-sDQ','Ruta de enduro','Septiembre 2025','5:41',1],['AkiLWYt3Boo','Salida del club','Julio 2025','1:55'],['MXWhDSDMrsA','Bajada de zetas','Junio 2025','4:06',2]];
 $('vids').innerHTML=YT.map(([id,t,f,m,v],i)=>`<a href="https://youtu.be/${id}" target="_blank" rel="noopener"${v===2?'':` data-yt="${i}"`} aria-label="${v===2?'Ver en YouTube':'Ver video'}: ${t}, ${f}"><span class="th cut"><img src="fotos/yt-${i+1}.jpg" alt="" width="480" height="800" loading="lazy"><span class="pl"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></span><span class="du">${m}</span></span><b>${t}</b><small>${f}${v===2?' · Se abre en YouTube':''}</small></a>`).join('');
