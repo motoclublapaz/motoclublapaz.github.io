@@ -40,12 +40,13 @@ label{display:block;font-size:14px;font-weight:700;color:var(--mute);margin:16px
 .pill{display:inline-block;font:800 13px Raleway,sans-serif;font-variant-numeric:lining-nums;padding:5px 12px;color:#fff}
 
 /* cabecera */
-.nav{--nh:96px;position:fixed;inset:0 0 auto;z-index:40;height:var(--nh);display:flex;align-items:center;gap:26px;padding:0 max(3vw,18px);transition:height .2s ease-out}
+.nav{--nh:96px;position:fixed;inset:0 0 auto;z-index:40;height:var(--nh);display:flex;align-items:center;gap:26px;padding:0 max(3vw,18px) 0 0;transition:height .2s ease-out}
 .nav::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(107deg,var(--red) 0 22%,var(--or) 22% 46%,var(--am) 46% 52%,var(--ye) 52% 54%,var(--dk) 54%);opacity:0;transition:opacity .2s;box-shadow:0 4px 20px #0007}
 .nav.sm{--nh:64px}.nav.sm::before,.nav.open::before{opacity:1}
-.logo{flex:none}
-.logo img{height:84px;width:auto;transition:height .2s ease-out}
-.nav.sm .logo img{height:56px}
+.logo{--sl:calc(var(--nh)*.3);flex:none;display:flex;align-items:center;height:100%;padding:0 calc(var(--sl) + 12px) 0 max(3vw,16px);background:#fff;clip-path:polygon(0 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)}
+.logo:focus-visible{outline-offset:-5px;outline-color:var(--red)}
+.logo img{height:82px;width:auto;transition:height .2s ease-out}
+.nav.sm .logo img{height:54px}
 .links{display:flex;gap:clamp(14px,1.6vw,26px)}
 .links a{font:700 15px Raleway,sans-serif;letter-spacing:.02em;color:#fff;padding:12px 0;border-bottom:2px solid #0000}
 .right{display:flex;gap:18px;align-items:center;margin-left:auto}
@@ -92,7 +93,7 @@ position:relative;height:var(--H);overflow:hidden;background:var(--dk)}
 @media(min-width:1181px) and (min-aspect-ratio:5001/4000){.links .only{display:none}}
 @media(max-width:820px),(max-aspect-ratio:5/4){
  .nav{--nh:68px}.nav::before{opacity:1;background:linear-gradient(107deg,var(--red) 0 34%,var(--or) 34% 74%,var(--am) 74%)}
- .logo img,.nav.sm .logo img{height:60px}
+ .logo img,.nav.sm .logo img{height:58px}
  .pillb{min-height:44px;padding:8px 18px;font-size:14px}
  .intro{--hd:68px;--vw:min(100vw,calc(78svh*.5625));--vh:calc(var(--vw)*1.7778);height:auto;padding-top:var(--hd)}
  .intro>i,.intro .soc{display:none}
@@ -262,7 +263,7 @@ dialog form,.done{padding:28px}
 /* pie */
 footer{background:var(--dk);padding:64px max(4vw,18px) 30px}
 .fc{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:30px;max-width:1240px;margin:auto}
-.fc img{width:170px;height:auto;margin-bottom:16px}
+.fc .fl{display:block;width:max-content;max-width:100%;margin:0 0 20px;padding:22px 74px 22px 26px;background:#fff;clip-path:polygon(0 0,100% 0,calc(100% - 56px) 100%,0 100%)}.fc .fl img{width:180px;height:auto}
 .fc>div>p{color:var(--mute);max-width:32ch}
 .fc h4{margin:0 0 10px;font:800 italic 18px Raleway,sans-serif;text-transform:uppercase;color:var(--ye)}
 .fc a{display:block;color:#ffffffd8;padding:6px 0}
@@ -305,7 +306,7 @@ footer{background:var(--dk);padding:64px max(4vw,18px) 30px}
 <body>
 
 <header class="nav" id="nav">
-  <a class="logo" href="#inicio" aria-label="MotoClub La Paz, inicio"><img src="logo-claro.png" alt="" width="445" height="388"></a>
+  <a class="logo" href="#inicio" aria-label="MotoClub La Paz, inicio"><img src="logo-mclp.png" alt="" width="720" height="579"></a>
   <nav class="links" id="links" aria-label="Secciones"><a href="#salidas">Salidas</a><a href="#albumes">Álbumes</a><a href="#experiencias">Experiencias</a><a href="#eventos">Eventos</a><a href="#historia">Historia</a><a class="only" href="miembros/">Ingreso de miembros</a></nav>
   <div class="right">
     <a class="mem" href="miembros/" aria-label="Ingreso de miembros">Miembros</a>
@@ -442,7 +443,7 @@ footer{background:var(--dk);padding:64px max(4vw,18px) 30px}
 
 <footer>
   <div class="fc">
-    <div><img src="logo-claro.png" alt="Logo MotoClub La Paz" width="445" height="388"><p>Las rutas de La Paz se ruedan con el club. Nunca salgas solo a la montaña.</p></div>
+    <div><span class="fl"><img src="logo-mclp.png" alt="Logo MotoClub La Paz" width="720" height="579"></span><p>Las rutas de La Paz se ruedan con el club. Nunca salgas solo a la montaña.</p></div>
     <div><h4>Rodar</h4><a href="#experiencias">Experiencias</a><a href="#eventos">Eventos</a></div>
     <div><h4>Comunidad</h4><a href="#salidas">Salidas</a><a href="#club">Hazte miembro</a><a href="#historia">Historia</a><a href="#albumes">Álbumes</a></div>
     <div><h4>Contacto</h4><a href="https://wa.me/">WhatsApp</a><a href="https://www.youtube.com/">YouTube</a><a href="https://www.instagram.com/">Instagram</a><a href="https://www.tiktok.com/">TikTok</a><a href="https://www.facebook.com/">Facebook</a></div>
