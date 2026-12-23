@@ -100,6 +100,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-tra
 @media(hover:hover){.dt button:hover{color:#fff}}
 .dp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px;align-items:start}
 .dp .art{height:540px;background:#111}
+.dp .art.vid{height:auto;max-height:none;aspect-ratio:3/4}.dp .art video{display:block;width:100%;height:100%;object-fit:cover}
 .inf h3{font-size:clamp(26px,3vw,38px)}
 .inf .lv{font-weight:600;color:#fff;margin-bottom:4px}
 .inf h4{margin:22px 0 6px;font:400 17px "Russo One",sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--or)}
@@ -108,7 +109,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-tra
 .inf li{background:#ffffff14;color:#fff;padding:5px 11px;font-size:15px}
 .inf .av2{margin-top:18px;padding:12px 16px;background:#ffffff0d;border:1px solid #ffffff2a;color:#fff;font-weight:600}
 .inf .btn{margin-top:26px}
-@media(max-width:860px){.dp{grid-template-columns:minmax(0,1fr);gap:24px}.dp .art{height:62vw;max-height:420px}
+@media(max-width:860px){.dp{grid-template-columns:minmax(0,1fr);gap:24px}.dp .art:not(.vid){height:62vw;max-height:420px}
 .dt{grid-template-columns:minmax(0,1fr);gap:6px}.dt button{border-top:0;border-left:6px solid var(--c);flex-direction:row;align-items:center;min-height:46px;padding:8px 12px;gap:12px}.dt small{width:54px;flex:none}}
 
 /* incluye */
@@ -494,7 +495,7 @@ vs.addEventListener('scroll',()=>{const i=Math.round(vs.scrollTop/vs.clientHeigh
 
 /* disciplinas */
 const DS=[
- {n:'Nivel 1 · Big Trail / Touring',f:'dic-2',y:60,
+ {n:'Nivel 1 · Big Trail / Touring',f:'big-trail',vid:1,
   t:'Viajes largos en carretera asfaltada, rutas principales y enlaces en buen estado sin dificultad técnica.',
   m:'Maxitrail pesadas y motos de turismo.',
   e:['Husqvarna Norden 901','Honda Africa Twin 1100','BMW R 1250/1300 GS','Yamaha Ténéré 700','Suzuki V-Strom 800/1050']},
@@ -516,9 +517,13 @@ const DS=[
   e:['KTM 300 XC-W / EXC 2T','Husqvarna TE 300','GasGas EC 300','Beta Xtrainer / RR 300 2T','Sherco SE 300'],v:'Prohibido para ATV/UTV y motos pesadas.'}];
 const DC=['gris','verde','azul','naranja','rojo'].map(k=>DIF[k][0]);
 $('dT').innerHTML=DS.map((d,i)=>{const [l,n]=d.n.split(' · ');return `<button role="tab" class="n${i+1}" data-d="${i}" aria-controls="dP" style="--c:${DC[i]}"><small>${l}</small><b>${n}</b></button>`}).join('');
+/* el video de la ficha solo carga y corre cuando esta a la vista */
+const dio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.play().catch(()=>{e.target.controls=true});else e.target.pause()}),{threshold:.2});
 const dgo=i=>{const d=DS[i],[l,n]=d.n.split(' · ');
  [...$('dT').children].forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
- $('dArt').innerHTML=`<img src="fotos/${d.f}.jpg" alt="${d.n}" style="object-position:50% ${d.y}%">`;
+ $('dArt').classList.toggle('vid',!!d.vid);
+ $('dArt').innerHTML=d.vid?`<video src="fotos/${d.f}.mp4" poster="fotos/${d.f}.jpg" muted loop playsinline preload="none" aria-label="Video de ${d.n}, visto desde la moto"></video>`:`<img src="fotos/${d.f}.jpg" alt="${d.n}" style="object-position:50% ${d.y}%">`;
+ dio.disconnect();const v=$('dArt').querySelector('video');if(v){v.muted=true;if(RM==='auto')v.controls=true;else dio.observe(v)}
  $('dI').innerHTML=`<p class="lv">${l}</p><h3>${n}</h3><h4>Terreno</h4><p>${esc(d.t)}</p>${d.p?`<p>Pendiente: ${d.p}.</p>`:''}<h4>Motos aptas</h4><p>${d.m} Por ejemplo:</p><ul>${d.e.map(x=>`<li>${x}</li>`).join('')}</ul>${d.v?`<p class="av2">${d.v}</p>`:''}<button class="btn" data-ride data-disc="${d.n}">Rueda con nosotros</button>`};
 $('dT').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)dgo(+b.dataset.d)});
 $('dT').addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(k){e.preventDefault();const i=(+document.activeElement.dataset.d+k+5)%5;dgo(i);$('dT').children[i].focus()}});
