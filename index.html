@@ -101,8 +101,10 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-tra
 .dp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px;align-items:start}
 .dp .art{height:540px;background:#111}
 /* full: foto entera, sin recorte ni esquinas cortadas */
+.dp.alto{grid-template-columns:minmax(0,.62fr) minmax(0,1fr)}.dp.alto .art.art.vid{aspect-ratio:9/16}
 .dp.full{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.dp.full .art{height:auto!important;max-height:none!important;aspect-ratio:1800/1350;clip-path:none}
-.dp .art.vid{height:auto;max-height:none;aspect-ratio:3/4}.dp .art video{display:block;width:100%;height:100%;object-fit:cover}
+.dp .art.vid{height:auto;max-height:none;aspect-ratio:3/4}
+.dp .art video{display:block;width:100%;height:100%;object-fit:cover}
 .inf h3{font-size:clamp(26px,3vw,38px)}
 .inf .lv{font-weight:600;color:#fff;margin-bottom:4px}
 .inf h4{margin:22px 0 6px;font:400 17px "Russo One",sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--or)}
@@ -111,7 +113,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-tra
 .inf li{background:#ffffff14;color:#fff;padding:5px 11px;font-size:15px}
 .inf .av2{margin-top:18px;padding:12px 16px;background:#ffffff0d;border:1px solid #ffffff2a;color:#fff;font-weight:600}
 .inf .btn{margin-top:26px}
-@media(max-width:860px){.dp,.dp.full{grid-template-columns:minmax(0,1fr);gap:24px}.dp .art:not(.vid){height:62vw;max-height:420px}
+@media(max-width:860px){.dp,.dp.full,.dp.alto{grid-template-columns:minmax(0,1fr);gap:24px}.dp .art:not(.vid){height:62vw;max-height:420px}
 .dt{grid-template-columns:minmax(0,1fr);gap:6px}.dt button{border-top:0;border-left:6px solid var(--c);flex-direction:row;align-items:center;min-height:46px;padding:8px 12px;gap:12px}.dt small{width:54px;flex:none}}
 
 /* incluye */
@@ -505,7 +507,7 @@ const DS=[
   t:'Caminos secundarios de ripio o tierra compactada, pistas anchas y pasos rurales con pendientes suaves.',
   m:'Maxitrail, Trail medias y Dual-Sport.',
   e:['CFMoto 450MT','KTM 390 Adventure / 790-890 Adventure','Royal Enfield Himalayan 411/450','Honda Transalp 750','Kawasaki KLR 650'],v:'También apto para ATV/UTV.'},
- {n:'Nivel 3 · Trail / Rally',f:'enduro-2',y:78,p:'15 a 24%',
+ {n:'Nivel 3 · Trail / Rally',f:'trail-rally',vid:1,alto:1,p:'15 a 24%',
   t:'Trochas rápidas, caminos rotos, piedra suelta, vadeos y navegación fluida a ritmo dinámico.',
   m:'Trail medias ligeras, Dual-Sport y Enduro.',
   e:['Honda XR 400R','Honda XR 650L','Suzuki DR-Z400','KTM 690 Enduro R','Husqvarna 701 Enduro','Honda CRF 300L / Rally'],v:'También apto para ATV/UTV.'},
@@ -523,7 +525,7 @@ $('dT').innerHTML=DS.map((d,i)=>{const [l,n]=d.n.split(' · ');return `<button r
 const dio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.play().catch(()=>{e.target.controls=true});else e.target.pause()}),{threshold:.2});
 const dgo=i=>{const d=DS[i],[l,n]=d.n.split(' · ');
  [...$('dT').children].forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
- $('dArt').classList.toggle('vid',!!d.vid);$('dP').classList.toggle('full',!!d.full);
+ $('dArt').classList.toggle('vid',!!d.vid);$('dP').classList.toggle('full',!!d.full);$('dP').classList.toggle('alto',!!d.alto);
  $('dArt').innerHTML=d.vid?`<video src="fotos/${d.f}.mp4" poster="fotos/${d.f}.jpg" muted loop playsinline preload="none" aria-label="Video de ${d.n}, visto desde la moto"></video>`:`<img src="fotos/${d.f}.jpg" alt="${d.n}" style="object-position:50% ${d.y}%">`;
  dio.disconnect();const v=$('dArt').querySelector('video');if(v){v.muted=true;if(RM==='auto')v.controls=true;else dio.observe(v)}
  $('dI').innerHTML=`<p class="lv">${l}</p><h3>${n}</h3><h4>Terreno</h4><p>${esc(d.t)}</p>${d.p?`<p>Pendiente: ${d.p}.</p>`:''}<h4>Motos aptas</h4><p>${d.m} Por ejemplo:</p><ul>${d.e.map(x=>`<li>${x}</li>`).join('')}</ul>${d.v?`<p class="av2">${d.v}</p>`:''}<button class="btn" data-ride data-disc="${d.n}">Rueda con nosotros</button>`};
