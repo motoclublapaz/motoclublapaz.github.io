@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MotoClub La Paz</title>
-<meta name="claude:search" content="Sitio web de un motoclub de montaña en estilo oscuro: video aéreo del grupo a pantalla completa en la portada, salidas del club, su escala de cinco niveles (big trail, adventure, trail, enduro técnico y hard enduro), álbumes de fotos de las aventuras que se abren en un visor a pantalla completa, videos, eventos, experiencias por color de dificultad, historia y un mapa privado de rutas KML, KMZ o GPX solo para miembros.">
+<meta name="claude:search" content="Sitio web de un motoclub de montaña en estilo oscuro: video aéreo del grupo a pantalla completa en la portada, salidas del club, su escala de cinco niveles (big trail, adventure, trail, enduro técnico y hard enduro), álbumes de fotos de las aventuras que se abren en un visor a pantalla completa, videos y un mapa privado de rutas KML, KMZ o GPX solo para miembros.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -121,23 +121,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .reels .pl{position:absolute;left:50%;top:50%;translate:-50% -50%;width:46px;height:46px;border-radius:50%;background:#fffc;display:grid;place-items:center}
 @media(max-width:800px){.reels{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* experiencias */
-.ex{background:#0d0d0d}
-.exps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.exps article{background:var(--b2);border:1px solid var(--line);display:flex;flex-direction:column}
-.exps .im{position:relative;aspect-ratio:16/10}
-.exps .im svg{width:100%;height:100%}
-.exps .im .pill{position:absolute;left:12px;top:12px}
-.exps .im .tg{position:absolute;right:12px;top:12px;background:#000a;font-size:12px;padding:3px 8px}
-.exps .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
-.exps .bd h3{font:600 15px Inter,sans-serif;letter-spacing:.06em}
-.exps .mt{display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:var(--mute)}.exps .mt b{color:#fff}
-.exps p{font-size:14px;color:var(--mute)}
-.exps .go{margin-top:auto;align-self:flex-start;font:600 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--or)}
-@media(max-width:900px){.exps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.exps{grid-template-columns:1fr}}
-.warn{display:flex;gap:16px;align-items:flex-start;margin-top:22px;padding:18px 20px;background:var(--b2);border-left:3px solid var(--or);font-size:14px;color:var(--mute)}
-.warn b{color:#fff}
+/* almuerzo: foto de grupo entera, sin recortar a nadie */
+.alm{background:#0d0d0d}
+.alm img{display:block;width:100%;height:auto;margin-top:30px}
+@media(max-width:560px){.alm img{width:calc(100% + 2*max(4vw,16px));max-width:none;margin:22px calc(-1*max(4vw,16px)) 0}}
 
 
 /* mapa */
@@ -193,7 +180,7 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
 .intro .dim{background:linear-gradient(#000a,#0004 16%,#0000 34%,#0000 80%,#0a0a0a)}
 .lp{position:absolute;right:max(8vw,16px);top:max(128px,17%);font-size:clamp(56px,9.5vw,140px);line-height:.9;color:#0000;-webkit-text-stroke:2px #fff;pointer-events:none}
 @media(max-width:700px){.lp{right:auto;left:16px;top:98px;font-size:68px}}
-.reels a>img,.exps .im>img,.dp .art img{width:100%;height:100%;object-fit:cover}
+.reels a>img,.dp .art img{width:100%;height:100%;object-fit:cover}
 /* albumes */
 .alb{background:#0d0d0d;border-top:1px solid var(--line)}
 .albs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -283,7 +270,7 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
 
 <header class="nav" id="nav">
   <a class="logo" href="#inicio" aria-label="MotoClub La Paz, inicio"><img src="logo-mclp.png" alt="" width="720" height="585"></a>
-  <nav class="links" aria-label="Secciones"><a href="#inicio" class="on">Inicio</a><a href="#modalidades">Modalidades</a><a href="#albumes">Álbumes</a><a href="#videos">Videos</a><a href="#experiencias">Experiencias</a></nav>
+  <nav class="links" aria-label="Secciones"><a href="#inicio" class="on">Inicio</a><a href="#modalidades">Modalidades</a><a href="#albumes">Álbumes</a><a href="#videos">Videos</a></nav>
   <div class="right">
     <span class="sq lang" title="Idioma">ES</span>
     <a class="sq" href="miembros/" aria-label="Ingreso de miembros"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></a>
@@ -354,12 +341,10 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
   <div class="reels" id="reels"></div>
 </div></section>
 
-<section class="sec ex" id="experiencias"><div class="wrap">
-  <div class="eb">Experiencias</div>
-  <div class="hd"><h2>Experiencias destacadas</h2><a class="out" href="#club">Ver todas →</a></div>
-  <div class="exps" id="exps"></div>
-  <div class="warn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f86506" stroke-width="2" aria-hidden="true"><path d="M12 2 L21 6 V12 C21 17 17 21 12 22 C7 21 3 17 3 12 V6 Z"/><path d="M8 12 l3 3 5-6"/></svg>
-  <div><b>Las rutas del club no se publican.</b> Muchas pasan por zonas de altura, quebradas y caminos sin señal. Por seguridad solo las ven los miembros y siempre salimos en grupo. Experiencias de ejemplo, el club definirá las reales.</div></div>
+<section class="sec alm" id="almuerzo"><div class="wrap">
+  <div class="eb">El club</div>
+  <h2>Almuerzo de fin de año 2025</h2>
+  <img src="fotos/almuerzo-2025.jpg" alt="Miembros del MotoClub La Paz reunidos en el almuerzo de fin de año 2025" width="1600" height="720" loading="lazy">
 </div></section>
 
 <section class="sec mp" id="mapa"><div class="wrap mgrid">
@@ -380,7 +365,7 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
 <footer>
   <div class="fc">
     <div><img src="logo-mclp.png" alt="Logo MotoClub La Paz" width="720" height="585"><p>Las rutas de La Paz se ruedan con el club. Nunca salgas solo a la montaña.</p></div>
-    <div><h4>Rodar</h4><a href="#modalidades">Modalidades</a><a href="#experiencias">Experiencias</a></div>
+    <div><h4>Rodar</h4><a href="#modalidades">Modalidades</a></div>
     <div><h4>Comunidad</h4><a href="#albumes">Álbumes</a><a href="#videos">Videos</a><a href="#club">Hazte miembro</a></div>
     <div><h4>Contacto</h4><a href="https://whatsapp.com/channel/0029VbA1urkHQbS6B2eZZt1u">WhatsApp</a><a href="https://www.youtube.com/">YouTube</a><a href="https://www.instagram.com/motoclub_lapaz">Instagram</a><a href="https://www.tiktok.com/@johan_alvarado_o">TikTok</a><a href="https://www.facebook.com/">Facebook</a></div>
   </div>
@@ -419,18 +404,10 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 const DIF={gris:['#7d8a96','N1 Big Trail'],verde:['#3fae4a','N2 Adventure'],azul:['#2d7fe0','N3 Trail / Rally'],naranja:['#f86506','N4 Enduro Técnico'],rojo:['#e0362d','N5 Hard Enduro'],negro:['#e0362d','N5 Hard Enduro']};
-const pill=k=>`<span class="pill" style="background:${DIF[k][0]}${k==='negro'?';outline:1px solid #fff4':''}">${DIF[k][1]}</span>`;
 $('yr').textContent=new Date().getFullYear();
 {const v=$('hv');if(v&&matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause()}}
 const nav=$('nav');addEventListener('scroll',()=>nav.classList.toggle('sm',scrollY>$('inicio').offsetHeight-90),{passive:true});
 
-/* experiencias (sin ubicaciones) */
-const EX=[
- {n:'Gran ruta de altura',k:'gris',d:'Nivel 1 · Big Trail / Touring',t:'Día completo',a:'4.700',km:'250',x:'Asfalto y caminos principales largos entre el altiplano y la cordillera.',sky:'#ffc58f',g:'#555',seed:5},
- {n:'Travesía de altura',k:'verde',d:'Nivel 2 · Adventure',t:'Día completo',a:'4.700',km:'180',x:'Caminos de tierra sobre los 4.000 metros, lagunas y glaciares.',sky:'#ff8a2a',g:'#4a4a4a',seed:2},
- {n:'Bajada a los valles',k:'azul',d:'Nivel 3 · Trail / Rally',t:'Día completo',a:'4.200',km:'120',x:'De la puna fría al clima templado en una jornada.',sky:'#f86506',g:'#3c3c3c',seed:3},
- {n:'Zetas y trepadas',k:'naranja',d:'Nivel 4 · Enduro Técnico',t:'Día completo',a:'4.300',km:'45',x:'Trepadas y bajadas exigentes con curvas cerradas. Embrague y tracción.',sky:'#c24d00',g:'#2b2b2b',seed:1},
- {n:'Reto extremo',k:'rojo',d:'Nivel 5 · Hard Enduro',t:'Día completo',a:'4.000',km:'40',x:'Pendientes extremas, piedras y pasos de no retorno con apoyo del grupo.',sky:'#c24d00',g:'#2b2b2b',seed:4}];
 /* disciplinas */
 const DS=[
  {n:'Nivel 1 · Big Trail / Touring',f:'big-trail',vid:1,
@@ -471,8 +448,6 @@ const IC={casco:'<path d="M4 15a8 8 0 0 1 16 0v3H4z"/><path d="M4 15h10"/>',moto
 const TI=[['casco','Equipo y seguridad','Te decimos qué equipo llevar y revisamos juntos que estés listo.'],['moto','Lista para la altura','Consejos para preparar la moto sobre los 4.000 metros.'],['monte','Joyas de La Paz','Cordillera, altiplano y valles que el club conoce bien.'],['grupo','En grupo','Un piloto abre y otro cierra. Nadie se queda atrás.'],['nivel','Rodar y aprender','Técnica compartida en el camino, para todos los niveles.'],['cam','Recuerdo de la salida','Fotos y videos de la jornada en las redes del club.']];
 $('tiles').innerHTML=TI.map(([i,h,p])=>`<article class="cut"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[i]}</svg></div><h3>${h}</h3><p>${p}</p></article>`).join('');
 
-/* escenas para miniaturas */
-const scene=(sky,g,h,seed)=>`<svg viewBox="0 0 400 ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="${h}" fill="${sky}"/><path d="M0 ${h*.55} L${80+seed*15} ${h*.3} L${160} ${h*.48} L${250-seed*10} ${h*.22} L${330} ${h*.45} L400 ${h*.35} V${h} H0Z" fill="${g}" opacity=".8"/><path d="M${240-seed*10} ${h*.26} L${250-seed*10} ${h*.22} L${262-seed*10} ${h*.28}Z" fill="#fff"/><path d="M0 ${h*.8} C130 ${h*.7} 260 ${h*.85} 400 ${h*.74} V${h} H0Z" fill="#1b1b1b"/></svg>`;
 /* videos: id de YouTube, titulo (sin nombres de rutas ni lugares), fecha, duracion, 1 si es vertical, 2 si YouTube no deja verlo fuera de su sitio (musica con derechos): ese abre YouTube; miniatura fotos/yt-N.jpg */
 const YT=[['3od0FqSaBvw','Enduro de Altura, día 1','2026','18:27',1],['0pIPHxL-2nw','Enduro de Altura, día 2','2026','24:31',1],['3D3IUTVJv90','Zetas de enduro','Octubre 2025','3:17',1],['cKtRm1_-sDQ','Ruta de enduro','Septiembre 2025','5:41',1],['AkiLWYt3Boo','Salida del club','Julio 2025','1:55'],['MXWhDSDMrsA','Bajada de zetas','Junio 2025','4:06',2]];
 $('vids').innerHTML=YT.map(([id,t,f,m,v],i)=>`<a href="https://youtu.be/${id}" target="_blank" rel="noopener"${v===2?'':` data-yt="${i}"`} aria-label="${v===2?'Ver en YouTube':'Ver video'}: ${t}, ${f}"><span class="th cut"><img src="fotos/yt-${i+1}.jpg" alt="" width="480" height="800" loading="lazy"><span class="pl"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></span><span class="du">${m}</span></span><b>${t}</b><small>${f}${v===2?' · Se abre en YouTube':''}</small></a>`).join('');
@@ -491,9 +466,6 @@ const TKU='https://www.tiktok.com/@johan_alvarado_o',TK=[['7710055412887833863',
 $('reels').innerHTML=TK.map(([id,t],i)=>`<a class="cut" href="${TKU}/video/${id}" target="_blank" rel="noopener" data-tk="${i}" aria-label="Ver video: ${t}"><img src="fotos/tt-${i+2}.jpg" alt="" loading="lazy"><span class="pl"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#111"/></svg></span></a>`).join('');
 $('reels').addEventListener('click',e=>{const a=e.target.closest('[data-tk]');if(!a)return;const [id,t]=TK[+a.dataset.tk];
  ver(e,t,'TikTok de Johan Alvarado',`${TKU}/video/${id}`,'TikTok',true,`https://www.tiktok.com/player/v1/${id}?autoplay=1&loop=1&description=0&rel=0`)});
-
-/* experiencias destacadas */
-$('exps').innerHTML=EX.slice(1,4).map((e,i)=>`<article class="cut"><div class="im"><img src="fotos/${['dic-1','enero-1','enduro-4'][i]}-m.jpg" alt="" loading="lazy">${pill(e.k)}<span class="tg">${e.d}</span></div><div class="bd"><h3>${e.n}</h3><div class="mt"><span>⏱ <b>${e.t}</b></span><span>▲ <b>${e.a}</b> m</span></div><p>${e.x}</p><button class="go" data-ride>Quiero ir →</button></div></article>`).join('');
 
 /* albumes: para agregar uno, sube las fotos a fotos/ (nombre.jpg y nombre-m.jpg de 720 px) y suma una linea */
 const ALB=[
