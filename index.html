@@ -90,16 +90,26 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-tra
 .cta1{display:flex;justify-content:center;padding:28px 16px;border-bottom:1px solid var(--line);background:var(--b1)}
 
 /* disciplinas */
-.dsc{background:var(--b1);text-align:center}
-.dsc h2{font-size:clamp(24px,2.6vw,32px)}
-.dsc .sub{color:var(--mute);letter-spacing:.12em;text-transform:uppercase;font-size:13px;margin-top:8px}
-.stage{display:grid;grid-template-columns:auto minmax(0,560px) auto;gap:20px;align-items:center;justify-content:center;margin:26px auto 0}
-.stage .art{height:clamp(220px,30vw,340px);background:radial-gradient(circle at 50% 60%,#f8650655,#0000 60%),#111}
-.stage .art svg{width:100%;height:100%}
-.stage>button{width:40px;height:56px;background:#ffffff0d;color:#fff;font-size:20px}
-.specs{display:flex;flex-wrap:wrap;justify-content:center;gap:36px;margin:22px 0 26px}
-.specs b{font:700 28px Inter,sans-serif;color:#fff}.specs em{font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-left:4px}
-.pager{font-size:12px;color:var(--mute);letter-spacing:.12em;margin-top:10px}
+.dsc{background:var(--b1)}
+.dt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:28px 0 34px}
+.dt button{border-top:5px solid var(--c);background:#ffffff0d;padding:12px 14px;text-align:left;color:#ffffffc8;min-height:76px;display:flex;flex-direction:column;justify-content:flex-start}
+.dt small{font-size:14px}
+.dt b{font:400 17px/1.15 "Russo One",sans-serif;text-transform:uppercase}
+.dt button[aria-selected=true]{background:var(--c);color:#fff}
+.dt .n1[aria-selected=true]{background:#5d6974}.dt .n2[aria-selected=true]{background:#2c8436}.dt .n4[aria-selected=true]{background:#d15200}
+@media(hover:hover){.dt button:hover{color:#fff}}
+.dp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px;align-items:start}
+.dp .art{height:540px;background:#111}
+.inf h3{font-size:clamp(26px,3vw,38px)}
+.inf .lv{font-weight:600;color:#fff;margin-bottom:4px}
+.inf h4{margin:22px 0 6px;font:400 17px "Russo One",sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--or)}
+.inf p{color:#ffffffd0;max-width:62ch}
+.inf ul{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.inf li{background:#ffffff14;color:#fff;padding:5px 11px;font-size:15px}
+.inf .av2{margin-top:18px;padding:12px 16px;background:#ffffff0d;border:1px solid #ffffff2a;color:#fff;font-weight:600}
+.inf .btn{margin-top:26px}
+@media(max-width:860px){.dp{grid-template-columns:minmax(0,1fr);gap:24px}.dp .art{height:62vw;max-height:420px}
+.dt{grid-template-columns:minmax(0,1fr);gap:6px}.dt button{border-top:0;border-left:6px solid var(--c);flex-direction:row;align-items:center;min-height:46px;padding:8px 12px;gap:12px}.dt small{width:54px;flex:none}}
 
 /* incluye */
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -241,11 +251,10 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
 @media(hover:hover){.mods a:hover b{color:var(--or2)}}
 @media(max-width:760px){.mods{grid-template-columns:minmax(0,1fr);gap:0;padding:70px 16px 20px;background:linear-gradient(#0a0a0a00,#0a0a0ad9 34%)}
 .mods a{border-top:0;border-left:5px solid var(--c);padding:0 0 0 12px;margin-top:8px;min-height:36px;display:flex;align-items:center;gap:12px}.mods small{margin:0;flex:none;width:54px}.mods b{font-size:19px}}
-.vs img,.svc a>img,.reels a>img,.exps .im>img,.stage .art img{width:100%;height:100%;object-fit:cover}
+.vs img,.svc a>img,.reels a>img,.exps .im>img,.dp .art img{width:100%;height:100%;object-fit:cover}
 .svc a>img{position:absolute;inset:0}
 .svc a::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#0000 15%,#000c 62%,#000e)}
 .svc .t,.svc .ar{z-index:2}
-.stage .art{height:clamp(220px,34vw,400px)}
 .hfoto{margin-top:26px;aspect-ratio:3/2;overflow:hidden}.hfoto img{width:100%;height:100%;object-fit:cover}
 /* albumes */
 .alb{background:#0d0d0d;border-top:1px solid var(--line)}
@@ -318,12 +327,12 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
 </section>
 
 <section class="sec dsc" id="modalidades"><div class="wrap">
-  <h2 id="dT"></h2>
-  <div class="sub" id="dS"></div>
-  <div class="stage"><button id="dPrev" aria-label="Modalidad anterior">‹</button><div class="art cut" id="dArt"></div><button id="dNext" aria-label="Modalidad siguiente">›</button></div>
-  <div class="pager" id="dN"></div>
-  <div class="specs" id="dSpecs"></div>
-  <button class="btn" data-ride>Rueda con nosotros</button>
+  <h2>Modalidades del club</h2>
+  <div class="dt" id="dT" role="tablist" aria-label="Modalidades"></div>
+  <div class="dp" id="dP" role="tabpanel" tabindex="-1">
+    <div class="art cut" id="dArt"></div>
+    <div class="inf" id="dI" aria-live="polite"></div>
+  </div>
 </div></section>
 
 <section class="sec" style="background:var(--b1);border-top:1px solid var(--line)"><div class="wrap">
@@ -484,16 +493,36 @@ $('vUp').onclick=()=>vgo(vi-1);$('vDn').onclick=()=>vgo(vi+1);
 vs.addEventListener('scroll',()=>{const i=Math.round(vs.scrollTop/vs.clientHeight);if(i!==vi){vi=i;$('vN').textContent=(vi+1)+'/3'}},{passive:true});
 
 /* disciplinas */
-const bike=(c,r)=>`<svg viewBox="0 0 400 260" aria-hidden="true"><ellipse cx="200" cy="226" rx="150" ry="12" fill="#000" opacity=".6"/><g transform="translate(200 150) rotate(${r}) translate(-200 -150)"><circle cx="110" cy="180" r="44" fill="none" stroke="#1b1b1b" stroke-width="16"/><circle cx="290" cy="180" r="44" fill="none" stroke="#1b1b1b" stroke-width="16"/><circle cx="110" cy="180" r="44" fill="none" stroke="#444" stroke-width="3"/><circle cx="290" cy="180" r="44" fill="none" stroke="#444" stroke-width="3"/><path d="M110 180 L180 120 L260 118 L290 180" fill="none" stroke="#2b2b2b" stroke-width="12"/><path d="M150 112 L260 104 L290 124 L190 136 Z" fill="${c}"/><path d="M180 140 L240 140 L232 172 L190 172 Z" fill="#333"/><path d="M262 104 L300 82 L310 98" fill="none" stroke="#1b1b1b" stroke-width="7"/><path d="M286 122 L296 180" stroke="#888" stroke-width="7"/><path d="M120 120 L160 108 L170 120 L130 128Z" fill="#f2f2f2"/></g></svg>`;
 const DS=[
- {n:'Nivel 1 · Big Trail / Touring',s:'Asfalto y caminos principales largos, sin dificultad técnica',f:'dic-2',y:60,sp:[['Asfalto','y caminos principales'],['Largo','recorrido'],['Big Trail','motos aptas']]},
- {n:'Nivel 2 · Adventure',s:'Ripio y tierra ancha, pendientes suaves',f:'dic-1',y:60,sp:[['<15','% pendiente'],['Ripio','y tierra ancha'],['Motos grandes · ATV/UTV','motos aptas']]},
- {n:'Nivel 3 · Trail / Rally',s:'Trochas rápidas y caminos rotos, ritmo dinámico',f:'enduro-2',y:78,sp:[['15–24','% pendiente'],['Dinámico','ritmo'],['Dual Sport · Enduro · ATV/UTV','motos aptas']]},
- {n:'Nivel 4 · Enduro Técnico',s:'Senderos estrechos, zanjas y zetas cerradas',f:'amigos-4',y:55,sp:[['25–38','% pendiente'],['Zetas','y zanjas'],['Enduro · Dual Sport ligera','motos aptas']]},
- {n:'Nivel 5 · Hard Enduro',s:'Trialeras extremas y tramos de no retorno',f:'nieve-1',y:55,sp:[['>38','% pendiente'],['No retorno','tramos'],['Enduro pura con mousse','motos aptas']]}];
-let di=0;const DN=DS.length;
-const dgo=i=>{di=(i+DN)%DN;const d=DS[di];$('dT').textContent='Modalidades del club';$('dS').textContent=d.n+' · '+d.s;$('dArt').innerHTML=`<img src="fotos/${d.f}.jpg" alt="${d.n}" style="object-position:50% ${d.y}%">`;$('dN').textContent=(di+1)+' / '+DN;$('dSpecs').innerHTML=d.sp.map(([a,b])=>`<div><b>${esc(a)}</b><em>${b}</em></div>`).join('')};
-$('dPrev').onclick=()=>dgo(di-1);$('dNext').onclick=()=>dgo(di+1);dgo(0);
+ {n:'Nivel 1 · Big Trail / Touring',f:'dic-2',y:60,
+  t:'Viajes largos en carretera asfaltada, rutas principales y enlaces en buen estado sin dificultad técnica.',
+  m:'Maxitrail pesadas y motos de turismo.',
+  e:['Husqvarna Norden 901','Honda Africa Twin 1100','BMW R 1250/1300 GS','Yamaha Ténéré 700','Suzuki V-Strom 800/1050']},
+ {n:'Nivel 2 · Adventure',f:'dic-1',y:60,p:'menos de 15%',
+  t:'Caminos secundarios de ripio o tierra compactada, pistas anchas y pasos rurales con pendientes suaves.',
+  m:'Maxitrail, Trail medias y Dual-Sport.',
+  e:['CFMoto 450MT','KTM 390 Adventure / 790-890 Adventure','Royal Enfield Himalayan 411/450','Honda Transalp 750','Kawasaki KLR 650'],v:'También apto para ATV/UTV.'},
+ {n:'Nivel 3 · Trail / Rally',f:'enduro-2',y:78,p:'15 a 24%',
+  t:'Trochas rápidas, caminos rotos, piedra suelta, vadeos y navegación fluida a ritmo dinámico.',
+  m:'Trail medias ligeras, Dual-Sport y Enduro.',
+  e:['Honda XR 400R','Honda XR 650L','Suzuki DR-Z400','KTM 690 Enduro R','Husqvarna 701 Enduro','Honda CRF 300L / Rally'],v:'También apto para ATV/UTV.'},
+ {n:'Nivel 4 · Enduro Técnico',f:'amigos-4',y:55,p:'25 a 38%',
+  t:'Senderos estrechos (single track), trepadas y bajadas exigentes, zanjas, piedra fija y curvas cerradas (zetas).',
+  m:'Motos Enduro 2T/4T y Dual-Sport ligeras bien preparadas.',
+  e:['KTM EXC-F 350/450','Husqvarna FE 350/450','Honda CRF 250X/450X','Yamaha WR 250F/450F','Beta RR 350/390','Honda XR 400R/250R'],v:'Restringido para ATV/UTV y maxitrail.'},
+ {n:'Nivel 5 · Hard Enduro',f:'nieve-1',y:55,p:'más de 38%',
+  t:'Trialeras extremas, pendientes muy pronunciadas en poca distancia, escalones de roca, pasos de "no retorno" y altísima exigencia física y mecánica.',
+  m:'Motos Enduro puras ligeras, preferentemente con mousse.',
+  e:['KTM 300 XC-W / EXC 2T','Husqvarna TE 300','GasGas EC 300','Beta Xtrainer / RR 300 2T','Sherco SE 300'],v:'Prohibido para ATV/UTV y motos pesadas.'}];
+const DC=['gris','verde','azul','naranja','rojo'].map(k=>DIF[k][0]);
+$('dT').innerHTML=DS.map((d,i)=>{const [l,n]=d.n.split(' · ');return `<button role="tab" class="n${i+1}" data-d="${i}" aria-controls="dP" style="--c:${DC[i]}"><small>${l}</small><b>${n}</b></button>`}).join('');
+const dgo=i=>{const d=DS[i],[l,n]=d.n.split(' · ');
+ [...$('dT').children].forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
+ $('dArt').innerHTML=`<img src="fotos/${d.f}.jpg" alt="${d.n}" style="object-position:50% ${d.y}%">`;
+ $('dI').innerHTML=`<p class="lv">${l}</p><h3>${n}</h3><h4>Terreno</h4><p>${esc(d.t)}</p>${d.p?`<p>Pendiente: ${d.p}.</p>`:''}<h4>Motos aptas</h4><p>${d.m} Por ejemplo:</p><ul>${d.e.map(x=>`<li>${x}</li>`).join('')}</ul>${d.v?`<p class="av2">${d.v}</p>`:''}<button class="btn" data-ride data-disc="${d.n}">Rueda con nosotros</button>`};
+$('dT').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)dgo(+b.dataset.d)});
+$('dT').addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(k){e.preventDefault();const i=(+document.activeElement.dataset.d+k+5)%5;dgo(i);$('dT').children[i].focus()}});
+dgo(0);
 /* las 5 modalidades en la portada; al tocar una se abre su ficha */
 $('mods').innerHTML=DS.map((d,i)=>{const [l,n]=d.n.split(' · ');return `<a href="#modalidades" data-m="${i}" style="--c:${DIF[['gris','verde','azul','naranja','rojo'][i]][0]}"><small>${l}</small><b>${n}</b></a>`}).join('');
 $('mods').addEventListener('click',e=>{const a=e.target.closest('[data-m]');if(a)dgo(+a.dataset.m)});
