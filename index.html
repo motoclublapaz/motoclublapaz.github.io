@@ -227,6 +227,16 @@ dialog form,.done{padding:28px}
 .done{display:none}
 .done pre{white-space:pre-wrap;background:#0a0a0a;padding:14px;font:14px/1.6 Inter,sans-serif;margin:14px 0}
 
+#dVid{--w:min(1100px,calc(100vw - 24px),calc((100dvh - 170px)*16/9));width:var(--w);max-width:none;overflow:hidden}
+#dVid.v{--w:max(300px,min(520px,calc(100vw - 24px),calc((100dvh - 170px)*9/16)))}
+.vh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 12px 12px 18px}
+.vh h2{font:400 18px/1.2 "Russo One",sans-serif;text-transform:uppercase;color:#fff}
+.vh p{font-size:14px;color:var(--mute);margin-top:2px}
+.vp{aspect-ratio:16/9;max-height:calc(100dvh - 170px);background:#000}
+#dVid.v .vp{aspect-ratio:9/16;width:100%}
+.vp iframe{display:block;width:100%;height:100%;border:0}
+.vl{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;font-size:14px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+
 /* footer */
 footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4vw,16px) 30px}
 .fc{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:30px;max-width:1200px;margin:auto}
@@ -457,6 +467,12 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
   </div>
 </dialog>
 
+<dialog id="dVid" aria-labelledby="vT">
+  <div class="vh"><div><h2 id="vT"></h2><p id="vD"></p></div><button type="button" class="x" data-close aria-label="Cerrar video">×</button></div>
+  <div class="vp" id="vP"></div>
+  <a class="vl" id="vL" target="_blank" rel="noopener">Abrir en YouTube</a>
+</dialog>
+
 <dialog id="dAlb" aria-labelledby="aT">
   <div class="ah"><div><h2 id="aT"></h2><p id="aD"></p></div><button type="button" class="x" data-close aria-label="Cerrar álbum">×</button></div>
   <div class="av" id="aV" tabindex="0" aria-label="Fotos del álbum"></div>
@@ -543,9 +559,17 @@ $('tiles').innerHTML=TI.map(([i,h,p])=>`<article class="cut"><div class="ico"><s
 
 /* escenas para miniaturas */
 const scene=(sky,g,h,seed)=>`<svg viewBox="0 0 400 ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="${h}" fill="${sky}"/><path d="M0 ${h*.55} L${80+seed*15} ${h*.3} L${160} ${h*.48} L${250-seed*10} ${h*.22} L${330} ${h*.45} L400 ${h*.35} V${h} H0Z" fill="${g}" opacity=".8"/><path d="M${240-seed*10} ${h*.26} L${250-seed*10} ${h*.22} L${262-seed*10} ${h*.28}Z" fill="#fff"/><path d="M0 ${h*.8} C130 ${h*.7} 260 ${h*.85} 400 ${h*.74} V${h} H0Z" fill="#1b1b1b"/></svg>`;
-/* videos: id de YouTube, titulo (sin nombres de rutas ni lugares), fecha, duracion; miniatura fotos/yt-N.jpg */
-const YT=[['3od0FqSaBvw','Enduro de Altura, día 1','2026','18:27'],['0pIPHxL-2nw','Enduro de Altura, día 2','2026','24:31'],['3D3IUTVJv90','Zetas de enduro','Octubre 2025','3:17'],['cKtRm1_-sDQ','Ruta de enduro','Septiembre 2025','5:41'],['AkiLWYt3Boo','Salida del club','Julio 2025','1:55'],['MXWhDSDMrsA','Bajada de zetas','Junio 2025','4:06']];
-$('vids').innerHTML=YT.map(([id,t,f,m],i)=>`<a href="https://youtu.be/${id}" target="_blank" rel="noopener" aria-label="Ver en YouTube: ${t}, ${f}"><span class="th cut"><img src="fotos/yt-${i+1}.jpg" alt="" width="480" height="800" loading="lazy"><span class="pl"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></span><span class="du">${m}</span></span><b>${t}</b><small>${f}</small></a>`).join('');
+/* videos: id de YouTube, titulo (sin nombres de rutas ni lugares), fecha, duracion, 1 si es vertical; miniatura fotos/yt-N.jpg */
+const YT=[['3od0FqSaBvw','Enduro de Altura, día 1','2026','18:27',1],['0pIPHxL-2nw','Enduro de Altura, día 2','2026','24:31',1],['3D3IUTVJv90','Zetas de enduro','Octubre 2025','3:17',1],['cKtRm1_-sDQ','Ruta de enduro','Septiembre 2025','5:41',1],['AkiLWYt3Boo','Salida del club','Julio 2025','1:55'],['MXWhDSDMrsA','Bajada de zetas','Junio 2025','4:06']];
+$('vids').innerHTML=YT.map(([id,t,f,m],i)=>`<a href="https://youtu.be/${id}" target="_blank" rel="noopener" data-yt="${i}" aria-label="Ver video: ${t}, ${f}"><span class="th cut"><img src="fotos/yt-${i+1}.jpg" alt="" width="480" height="800" loading="lazy"><span class="pl"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></span><span class="du">${m}</span></span><b>${t}</b><small>${f}</small></a>`).join('');
+/* el video se ve en la misma pagina; con Ctrl/Cmd + clic sigue abriendo YouTube */
+const dV=$('dVid');
+$('vids').addEventListener('click',e=>{const a=e.target.closest('[data-yt]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||!dV.showModal)return;e.preventDefault();
+ const [id,t,f,,v]=YT[+a.dataset.yt];$('vT').textContent=t;$('vD').textContent=f;$('vL').href='https://youtu.be/'+id;dV.classList.toggle('v',!!v);
+ $('vP').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&hl=es" title="${t}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+ dV.showModal()});
+dV.addEventListener('close',()=>{$('vP').innerHTML=''});
+dV.addEventListener('click',e=>{if(e.target===dV)dV.close()});
 $('reels').innerHTML=[['#ffc58f','#555'],['#f86506','#333'],['#ff8a2a','#4a4a4a'],['#c24d00','#2b2b2b']].map(([a,b],i)=>`<a class="cut" href="https://www.tiktok.com/" aria-label="Video del club en TikTok"><img src="fotos/${['nieve-1','enduro-2','dic-2','enduro-6'][i]}-m.jpg" alt="" loading="lazy"><span class="pl"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#111"/></svg></span></a>`).join('');
 
 /* eventos */
