@@ -114,6 +114,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* almuerzo: foto de grupo entera, sin recortar a nadie */
 .alm{background:#0d0d0d}
+.rsl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:30px}.rsl figure{margin:0;padding:24px 24px 26px;background:var(--b1);border:1px solid var(--line);border-top:3px solid var(--or);display:flex;flex-direction:column;gap:18px}.rsl blockquote{margin:0;font-size:17px;line-height:1.55;color:#ffffffe6;white-space:pre-line;overflow-wrap:anywhere}.rsl figcaption{margin-top:auto;font-size:14px;line-height:1.45;color:#ffffffe0;overflow-wrap:anywhere}.rsl figcaption b{display:block;color:#fff;font-size:17px}
 .alm img{display:block;width:100%;height:auto;margin-top:30px}
 @media(max-width:560px){.alm img{width:calc(100% + 2*max(4vw,16px));max-width:none;margin:22px calc(-1*max(4vw,16px)) 0}}
 
@@ -450,6 +451,13 @@ footer{background:#0d0d0d}.fc h4{color:#ffffffe6;font-size:13px}.fb{color:#fffff
   <div class="enf"><img src="fotos/almuerzo-2025.jpg" alt="Miembros del MotoClub La Paz reunidos en el almuerzo de fin de año 2025" width="1600" height="720" loading="lazy"><i class="vz"></i></div>
 </div></section>
 
+<!-- reseñas de visitantes: la sección no aparece mientras RS esté vacía -->
+<section class="sec rsn" id="resenas" hidden><div class="wrap">
+  <div class="eb">Vinieron a rodar</div>
+  <h2>Lo que dicen de La Paz</h2>
+  <div class="rsl" id="rsl"></div>
+</div></section>
+
 <section class="sec mp" id="mapa"><div class="wrap mgrid">
   <div>
     <div class="eb">Solo para miembros</div>
@@ -565,6 +573,9 @@ $('vids').addEventListener('click',e=>{const a=e.target.closest('[data-yt]');if(
 dV.addEventListener('close',()=>{$('vP').innerHTML=''});
 dV.addEventListener('click',e=>{if(e.target===dV)dV.close()});
 /* tiktok de Johan: id del video y titulo (sin nombres de rutas ni lugares); portada fotos/tt-N.jpg, desde la 2. Antes de sumar uno, verlo entero: que no salga un mapa */
+/* reseñas aprobadas por el encargado: [texto, firma, ciudad, moto, mes]. La llena resenas.py, no a mano */
+const RS=[];
+if(RS.length){$('resenas').hidden=false;$('rsl').innerHTML=RS.map(([t,p,c,m,f])=>`<figure class="cut tj"><blockquote>${esc(t)}</blockquote><figcaption><b>${esc(p)}</b>${[c,m,new Date(f+'-15T12:00').toLocaleDateString('es-BO',{month:'long',year:'numeric'})].filter(Boolean).map(esc).join(' · ')}</figcaption></figure>`).join('')}
 const TKU='https://www.tiktok.com/@johan_alvarado_o',TK=[['7710055412887833863','Enduro Adventure con el club'],['7703683496253885703','Y no volvimos a esa ruta'],['7702996609436552456','Adventure en la XR 400'],['7711531200942263559','Escucha a tu cuerpo']];
 $('reels').innerHTML=TK.map(([id,t],i)=>`<a class="cut ln tj til" href="${TKU}/video/${id}" target="_blank" rel="noopener" data-tk="${i}" aria-label="Ver video: ${t}"><img src="fotos/tt-${i+2}.jpg" alt="" loading="lazy"><span class="pl"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></span></a>`).join('');
 $('reels').addEventListener('click',e=>{const a=e.target.closest('[data-tk]');if(!a)return;const [id,t]=TK[+a.dataset.tk];
