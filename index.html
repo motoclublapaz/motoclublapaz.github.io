@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0a0a0a;--b1:#0d0d0d;--b2:#1c1c1c;--card:#161616;--ink:#ffffffe0;--mute:#ffffff8c;--line:#ffffff17;--or:#f86506;--or2:#ff7a1f}
+:root{color-scheme:dark;--bg:#0a0a0a;--b1:#0d0d0d;--b2:#1c1c1c;--card:#161616;--ink:#fffffff2;--mute:#ffffffe0;--line:#ffffff17;--or:#f86506;--or2:#ff7a1f;--ort:#ff8a3d}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
@@ -22,7 +22,7 @@ a{color:inherit;text-decoration:none}img,svg{display:block;max-width:100%}
 .sec{padding:clamp(56px,7vw,96px) max(4vw,16px)}
 .wrap{max-width:1200px;margin:auto}
 .eb{color:var(--or);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
-.lead{color:var(--mute);font-size:15px;margin-top:12px;max-width:62ch}
+.lead{color:var(--mute);font-size:17px;line-height:1.5;margin-top:12px;max-width:62ch}
 .hd{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:end;margin-bottom:34px}
 .cut{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -44,7 +44,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .logo img{height:88px;width:auto;max-width:none}
 .nav.sm .logo img{height:52px}
 .links{display:flex;gap:30px;margin:0 auto 0 clamp(120px,14vw,200px)}
-.links a{font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ffffffd9;padding:18px 0;text-shadow:0 1px 6px #000b}
+.links a{font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ffffffe6;padding:18px 0;text-shadow:0 1px 6px #000b}
 .links a:hover,.links a.on{color:#fff}.links a.on{box-shadow:inset 0 -2px var(--or);padding-bottom:8px;margin-bottom:10px}
 .right{display:flex;gap:10px;align-items:center;margin-left:auto}
 .sq{display:grid;place-items:center;width:46px;height:38px;background:#0a0a0a8c;color:#fff;font:700 13px Inter,sans-serif;letter-spacing:.08em;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
@@ -62,7 +62,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* disciplinas */
 .dsc{background:var(--b1)}
 .dt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:28px 0 34px}
-.dt button{border-top:5px solid var(--c);background:#ffffff0d;padding:12px 14px;text-align:left;color:#ffffffc8;min-height:76px;display:flex;flex-direction:column;justify-content:flex-start}
+.dt button{border-top:5px solid var(--c);background:#ffffff0d;padding:12px 14px;text-align:left;color:#ffffffe6;min-height:76px;display:flex;flex-direction:column;justify-content:flex-start}
 .dt small{font-size:14px}
 .dt b{font:400 17px/1.15 "Russo One",sans-serif;text-transform:uppercase}
 .dt button[aria-selected=true]{background:var(--c);color:#fff}
@@ -78,7 +78,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .inf h3{font-size:clamp(26px,3vw,38px)}
 .inf .lv{font-weight:600;color:#fff;margin-bottom:4px}
 .inf h4{margin:22px 0 6px;font:400 17px "Russo One",sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--or)}
-.inf p{color:#ffffffd0;max-width:62ch}
+.inf p{color:#ffffffe6;max-width:62ch}
 .inf ul{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .inf li{background:#ffffff14;color:#fff;padding:5px 11px;font-size:15px}
 .inf .av2{margin-top:18px;padding:12px 16px;background:#ffffff0d;border:1px solid #ffffff2a;color:#fff;font-weight:600}
@@ -135,7 +135,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* modales */
 dialog{border:1px solid var(--line);padding:0;background:#141414;color:var(--ink);width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px)}
 dialog::backdrop{background:#000c}
-.ride{padding:28px}.ride h2{font-size:26px}.ride p{margin:16px 0 24px;font-size:17px;line-height:1.55;color:#ffffffd9}.ride .btn{width:100%;text-align:center}
+.ride{padding:28px}.ride h2{font-size:26px}.ride p{margin:16px 0 24px;font-size:17px;line-height:1.55;color:#ffffffe6}.ride .btn{width:100%;text-align:center}
 .mtop{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .x{width:44px;height:44px;font-size:24px;color:#fff;background:#ffffff12}
 
@@ -154,11 +154,11 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
 .fc{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:30px;max-width:1200px;margin:auto}
 .fc img{width:190px;height:auto;margin-bottom:18px}
 .fc>div>p{color:var(--mute);font-size:14px;max-width:30ch}
-.fc h4{margin:0 0 14px;font:600 11px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#ffffff4d}
-.fc a{display:block;font-size:14px;color:#ffffffb0;padding:3px 0}.fc a:hover{color:#fff}
-.fb{max-width:1200px;margin:44px auto 0;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;font-size:13px;color:#ffffff4d}
+.fc h4{margin:0 0 14px;font:600 11px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#ffffffe6}
+.fc a{display:block;font-size:14px;color:#ffffffe6;padding:3px 0}.fc a:hover{color:#fff}
+.fb{max-width:1200px;margin:44px auto 0;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;font-size:13px;color:#ffffffe6}
 .soc{display:flex;gap:8px}
-.soc a{width:40px;height:40px;border:1px solid #ffffff22;display:grid;place-items:center;color:#ffffffb0}
+.soc a{width:40px;height:40px;border:1px solid #ffffff22;display:grid;place-items:center;color:#ffffffe6}
 .soc svg{width:17px;height:17px;fill:currentColor}
 @media(max-width:800px){.fc{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:460px){.fc{grid-template-columns:1fr}}
@@ -181,7 +181,7 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
 .albs button::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,#000d)}
 .albs .t{position:absolute;z-index:1;left:18px;right:18px;bottom:16px}
 .albs .t b{display:block;font:400 20px/1.15 "Russo One",sans-serif;text-transform:uppercase;letter-spacing:.03em;color:#fff}
-.albs .t span{font-size:14px;color:#ffffffc8}
+.albs .t span{font-size:14px;color:#ffffffe6}
 .albs button:focus-visible{outline-offset:-4px}
 @media(max-width:900px){.albs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.albs{grid-template-columns:1fr}}
@@ -195,7 +195,7 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
 .af{display:flex;align-items:center;justify-content:center;gap:18px;padding:12px}
 .af button{width:52px;height:44px;background:#ffffff14;color:#fff;font-size:20px}
 .af button:disabled{opacity:.3;cursor:default}
-.af span{min-width:64px;text-align:center;font-size:14px;color:#ffffffc8;font-variant-numeric:tabular-nums}
+.af span{min-width:64px;text-align:center;font-size:14px;color:#ffffffe6;font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){.albs img{transition:none}}
 /* carrusel de rutas en 3D. El relieve y el trazado estan ALTERADOS: no poner aqui nombres, coordenadas ni relieves reales */
 .r3{background:#0d0d0d;border-top:1px solid var(--line)}
@@ -212,7 +212,7 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
 @media(hover:hover){.r3z button:hover,.r3a:hover{background:var(--or)}}
 .r3h{position:absolute;left:14px;bottom:12px;background:#0a0a0ab8;color:#fff;font-size:13px;padding:5px 11px;pointer-events:none;transition:opacity .3s}.r3h.no{opacity:0}
 .r3i{padding:clamp(18px,2.4vw,32px);display:flex;flex-direction:column;align-items:flex-start}
-.r3i h3{font-size:clamp(22px,2.5vw,32px);margin:12px 0 10px}.r3i>p{color:#ffffffc8;font-size:15px}
+.r3i h3{font-size:clamp(22px,2.5vw,32px);margin:12px 0 10px}.r3i>p{color:#ffffffe6;font-size:15px}
 .r3i dl{display:grid;grid-template-columns:repeat(3,auto);gap:0 24px;margin:20px 0 14px}.r3i dt{font-size:13px;color:var(--mute);grid-row:2}.r3i dd{margin:0;font:400 23px/1.2 "Russo One",Impact,sans-serif;color:#fff;white-space:nowrap}
 .r3i .pfl{width:100%;height:64px;margin:2px 0 20px;overflow:visible}
 .r3i .btn{padding-inline:24px;margin-top:auto}
@@ -237,7 +237,7 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
 #mk .mh{display:grid;width:100%;grid-template-columns:190px minmax(0,1fr);gap:20px;align-items:center}
 #mk .dia{position:relative;width:100%;aspect-ratio:1;border-radius:50%}#mk .dia svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #mk .mn{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;font:400 64px/1 "Russo One",Impact,sans-serif;font-variant-numeric:tabular-nums;color:#fff}
-#mk .mh>span{font:400 26px/1.12 "Russo One",Impact,sans-serif;text-transform:uppercase}#mk .mh>span em{display:block;font:500 15px/1.4 Inter,system-ui,sans-serif;text-transform:none;color:#ffffffb0;margin-top:8px}
+#mk .mh>span{font:400 26px/1.12 "Russo One",Impact,sans-serif;text-transform:uppercase}#mk .mh>span em{display:block;font:500 15px/1.4 Inter,system-ui,sans-serif;text-transform:none;color:#ffffffe6;margin-top:8px}
 #mk .gir{transform-origin:100px 100px;animation:mk-fr 2.4s cubic-bezier(.1,.6,.2,1) both}#mk .pxe .gir{animation:mk-fr 2.4s cubic-bezier(.1,.6,.2,1) both,mk-gi 40s 2.4s linear infinite}
 .lla .go1{fill:#0a0a0a;stroke:#3a3a3a;stroke-width:3}.lla .tac{fill:var(--or)}.lla .lat{stroke:#4d4d4d;stroke-width:5.5}.lla .aro{fill:#151515;stroke:#c9c9c9;stroke-width:3.5}.lla .ray path{stroke:#ffffff38;stroke-width:1}.lla .maz{fill:#151515;stroke:#6a6a6a;stroke-width:2;stroke-dasharray:7 4.500}
 .cor .die{fill:#c48bff}.cor .hue{fill:#151515}.cor .bra{fill:#c48bff}.cor .per{fill:#151515}.cor .cen{fill:#151515;stroke:#c48bff;stroke-width:4}
@@ -248,7 +248,7 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
 #mk .pw{background:#151515;margin-top:12px;padding-top:12px}#mk .pf{position:relative;height:96px;overflow:hidden}#mk .pf svg.mo{position:absolute;inset:0;width:100%;height:100%}#mk .pf .hz{fill:#1b1b1b}#mk .pf .hc{fill:#f8650630}#mk .pf .lc{fill:none;stroke:var(--or);stroke-width:3;vector-effect:non-scaling-stroke}#mk .pf .lx{fill:none;stroke:#c48bff;stroke-width:2;stroke-dasharray:2 7;stroke-linecap:round;vector-effect:non-scaling-stroke}
 #mk .moto{position:absolute;left:0;top:0;width:46px;height:36px;margin:-34px 0 0 -23px;transform-origin:50% 94%;will-change:transform}#mk .moto svg{display:block;width:100%;height:100%;overflow:visible}#mk .moto .ru{transform-box:fill-box;transform-origin:center;animation:mk-gi .5s linear infinite}#mk .moto.pa .ru{animation-play-state:paused}#mk .moto.pa svg{animation:mk-vi .14s linear infinite alternate}
 #mk .moto i{position:absolute;left:2px;bottom:1px;width:7px;height:7px;border-radius:50%;background:#c9a27c;opacity:0;animation:mk-po .5s linear infinite}#mk .moto i:nth-of-type(2){animation-delay:.17s}#mk .moto i:nth-of-type(3){animation-delay:.33s}#mk .moto.pa i{animation:none}
-#mk .pt{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin:0;padding:0 16px;font:400 30px/1.1 "Russo One",Impact,sans-serif;font-variant-numeric:tabular-nums}#mk .pt small{font:500 15px/1.4 Inter,system-ui,sans-serif;color:#ffffffc8}
+#mk .pt{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin:0;padding:0 16px;font:400 30px/1.1 "Russo One",Impact,sans-serif;font-variant-numeric:tabular-nums}#mk .pt small{font:500 15px/1.4 Inter,system-ui,sans-serif;color:#ffffffe6}
 @keyframes mk-ln{from{transform:scaleX(0)}}@keyframes mk-gi{to{transform:rotate(360deg)}}@keyframes mk-bl{0%{opacity:1}55%,100%{opacity:.3}}@keyframes mk-cu{from{opacity:0;transform:skewX(-18deg) scaleY(0)}}@keyframes mk-pa{0%,12%,100%{background-color:#c48bff00}6%{background-color:#c48bff}}@keyframes mk-vi{to{transform:translateY(-.8px)}}@keyframes mk-po{0%{opacity:.8;transform:none}100%{opacity:0;transform:translate(-22px,-10px) scale(2.1)}}
 @media(max-width:900px){#mk .mc{gap:8px}#mk .mc>div{padding:12px 11px 12px}#mk .mh{grid-template-columns:1fr;gap:8px}#mk .dia{max-width:168px;margin:auto}#mk .mn{font-size:50px}#mk .mh>span{font-size:17px;min-height:38px}#mk .mh>span em{display:none}#mk .zs{margin-top:6px}#mk .zs div{font-size:14px;min-height:44px}#mk .zs b{font-size:17px}#mk .cu{gap:3px}#mk .cu i{width:9px;height:8px}#mk .pw{margin-top:8px;padding-top:10px}#mk .pf{height:78px}#mk .pt{font-size:24px;padding:0 12px;gap:0 8px}#mk .pt small{font-size:14px}}
 @media(max-width:360px){#mk .mh>span{font-size:15px}#mk .pt small{font-size:13px}}
@@ -308,13 +308,13 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
 .ink{position:relative;margin:18px 0 6px;padding:14px 16px 10px;background:#161616;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:center}
 .ink::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--c);transition:background .3s}
 .ink>svg{width:100%;height:auto;max-height:180px;overflow:visible}
-.ink div{text-align:right}.ink small{display:block;font-size:14px;color:#ffffffb0}.ink b{font:400 clamp(20px,2.2vw,30px)/1.1 "Russo One",Impact,sans-serif;color:#fff}
+.ink div{text-align:right}.ink small{display:block;font-size:14px;color:#ffffffe6}.ink b{font:400 clamp(20px,2.2vw,30px)/1.1 "Russo One",Impact,sans-serif;color:#fff}
 .ink .gr{transform-origin:30px 134px;transform:rotate(var(--a))}.ink .gl{transform-origin:30px 134px;transform:rotate(var(--b))}
 .an .ink .gr,.an .ink .gl{transition:transform .9s cubic-bezier(.3,1.35,.5,1)}
 .ink .cu{fill:none;stroke:var(--c);stroke-width:4}.ink .sue{fill:none;stroke:var(--c);stroke-width:7;stroke-dasharray:2 16;opacity:.55}
 .an .ink .sue{animation:tb-su .55s linear infinite}@keyframes tb-su{to{stroke-dashoffset:18}}
 .ink .ba{fill:none;stroke:#ffffff40;stroke-width:1.5}.ink .gl line{stroke:var(--c);stroke-width:2;stroke-dasharray:4 5;opacity:.75}
-.ink text{fill:#ffffffa8;font:500 12px Inter,sans-serif}
+.ink text{fill:#ffffffe6;font:500 12px Inter,sans-serif}
 .inf .cp{margin-top:2px}
 @media(max-width:860px){.ink{grid-template-columns:minmax(0,1fr);padding:12px 12px 10px;margin:12px 0 4px}.ink div{text-align:left;order:-1}.ink text{display:none}.dt .sg{gap:2px;padding-top:7px}.dt .sg i{height:5px}}
 /* albumes vivos: pasan sus fotos solos */
@@ -363,10 +363,14 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
 @keyframes tb-ti{0%{transform:none;opacity:1}50%{transform:translate(calc(var(--x)*.6),var(--y)) rotate(200deg);opacity:1}100%{transform:translate(var(--x),calc(var(--y)*.55)) rotate(420deg);opacity:0}}
 .club .join h2{position:relative;width:auto;color:#fff;font:400 clamp(22px,5.6vw,42px)/1.1 "Russo One",Impact,sans-serif;letter-spacing:.02em;margin:0 auto clamp(12px,2vw,22px)}
 .join .btn{z-index:1}
-footer{background:#0d0d0d}.fc h4{color:#ffffff8c;font-size:13px}.fb{color:#ffffff8c}
+footer{background:#0d0d0d}.fc h4{color:#ffffffe6;font-size:13px}.fb{color:#ffffffe6}
 .soc a{transition:background .2s,color .2s}@media(hover:hover){.soc a:hover{background:var(--or);color:#fff}}
 .an dialog[open]{animation:tb-di .28s cubic-bezier(.2,.8,.2,1)}@keyframes tb-di{from{opacity:0;transform:translateY(18px)}}
 .ride{border-top:4px solid var(--or)}
+/* de dia: letra clara y un poco mas grande para leer al sol */
+.eb{color:var(--ort);font-size:14px}.inf h4{color:var(--ort)}.links a{font-size:13px}.btn,.out{font-size:14px}.right .btn{font-size:13px}
+.vids small,.albs .t span,.r3i dt,.ink small,.fc a,.fc h4,.fb,.fc>div>p{font-size:15px}.r3i>p,.vh p,.ah p{font-size:16px}.vids .du,.pill{font-size:14px}
+@media(max-width:560px){.inf p{font-size:15px}.inf li{font-size:14px}.inf .lv{font-size:15px}.lead{font-size:16px}}
 </style>
 </head>
 <body>
