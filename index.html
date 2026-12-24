@@ -255,6 +255,116 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
 #mk .solo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #mk:not(.go) *,#mk:not(.go) *::before{animation:none!important}
 @media(prefers-reduced-motion:reduce){#mk *,#mk *::before{animation:none!important}}
+/* === tablero: mismo lenguaje del marcador en toda la pagina. Las animaciones solo existen con la clase .an en <html>
+   (la pone el script final si no se pidio menos movimiento); sin ella todo se ve quieto y completo === */
+.sec{position:relative}
+.sec::before{content:"";position:absolute;left:0;top:0;width:100%;height:9px;background:repeating-linear-gradient(90deg,#ffffff30 0 1px,#0000 1px 12px) 0 0/100% 5px no-repeat,repeating-linear-gradient(90deg,var(--or) 0 1px,#0000 1px 60px) 0 0/100% 9px no-repeat;pointer-events:none}
+.eb{display:flex;align-items:center;gap:10px;font-size:13px}
+.eb::before{content:"";width:34px;height:9px;flex:none;background:repeating-linear-gradient(90deg,var(--or) 0 7px,#0000 7px 9px);transform:skewX(-18deg);transform-origin:0 100%}
+.sec h2{position:relative;width:fit-content}
+.btn{position:relative;overflow:hidden;transition:background .2s,scale .12s ease-out}
+.btn::after{content:"";position:absolute;inset:0 auto 0 -40%;width:28%;background:#ffffff59;transform:skewX(-18deg);pointer-events:none;opacity:0}
+.btn:active{scale:.97}
+@media(hover:hover){.an .btn:hover::after{opacity:1;translate:560% 0;transition:translate .55s cubic-bezier(.3,.1,.2,1)}}
+.an .sec:not(.go)::before{clip-path:inset(0 100% 0 0)}.an .sec::before{transition:clip-path 1.5s cubic-bezier(.2,.7,.2,1);clip-path:inset(0)}
+.an .sec:not(.go) .eb::before{scale:0 1}.an .eb::before{transition:scale .5s .1s steps(4)}
+.an .sec:not(.go) h2{color:#0000}.an .sec.go h2{animation:tb-tx .75s both}
+.an .sec h2::after{content:"";position:absolute;inset:-2px -10px -2px -4px;background:var(--or);transform:skewX(-8deg) scaleX(0)}
+.an .sec.go h2::after{animation:tb-bl .75s cubic-bezier(.7,0,.2,1) both}
+@keyframes tb-tx{0%,49%{color:#0000}50%,100%{color:#fff}}
+@keyframes tb-bl{0%{transform:skewX(-8deg) scaleX(0);transform-origin:0 0}50%{transform:skewX(-8deg) scaleX(1);transform-origin:0 0}50.1%{transform:skewX(-8deg) scaleX(1);transform-origin:100% 0}100%{transform:skewX(-8deg) scaleX(0);transform-origin:100% 0}}
+.an .tj{transition:opacity .5s var(--d,0s),transform .6s var(--d,0s) cubic-bezier(.2,.8,.2,1)}
+.an .tj:not(.go){opacity:0;transform:translateY(34px)}
+.an .sec:not(.vis) *,.an .sec:not(.vis) *::before,.an .intro:not(.vis) *{animation-play-state:paused!important}
+/* esquinas de visor */
+.vz{position:absolute;inset:14px;pointer-events:none;z-index:2;--l:22px;--g:2px;--k:#fff;background:linear-gradient(var(--k) 0 0) 0 0/var(--l) var(--g),linear-gradient(var(--k) 0 0) 0 0/var(--g) var(--l),linear-gradient(var(--k) 0 0) 100% 0/var(--l) var(--g),linear-gradient(var(--k) 0 0) 100% 0/var(--g) var(--l),linear-gradient(var(--k) 0 0) 0 100%/var(--l) var(--g),linear-gradient(var(--k) 0 0) 0 100%/var(--g) var(--l),linear-gradient(var(--k) 0 0) 100% 100%/var(--l) var(--g),linear-gradient(var(--k) 0 0) 100% 100%/var(--g) var(--l);background-repeat:no-repeat}
+/* portada: curvas de nivel a los lados del video, cresta y moto que avanza al bajar */
+.intro>.cn{position:absolute;inset:0;width:100%;height:100%}
+.crs{position:absolute;inset:auto 0 -1px;height:clamp(70px,13vh,118px);z-index:2;pointer-events:none}
+.crs>svg{position:absolute;inset:0;width:100%;height:100%}
+.crs .rl{fill:#0d0d0d}.crs .l0{fill:none;stroke:#ffffff4d;stroke-width:1.5;vector-effect:non-scaling-stroke}.crs .l1{fill:none;stroke:var(--or);stroke-width:3;vector-effect:non-scaling-stroke}
+.mto{position:absolute;left:0;top:0;width:54px;height:42px;margin:-40px 0 0 -27px;transform-origin:50% 94%;will-change:transform}
+.mto svg{display:block;width:100%;height:100%;overflow:visible}
+.ru{transform-box:fill-box;transform-origin:center}.an .mto.on .ru,.an .ink .ru{animation:mk-gi .5s linear infinite}
+.an .lp{animation:tb-lp 1.1s .25s cubic-bezier(.6,0,.2,1) both}
+@keyframes tb-lp{from{clip-path:polygon(0 0,0 0,-20% 100%,-20% 100%)}to{clip-path:polygon(0 0,125% 0,105% 100%,-20% 100%)}}
+/* menu fijo: la moto marca cuanto falta de la pagina */
+.pgr{display:none}.nav.sm .pgr{display:block;position:absolute;inset:auto 0 0;height:3px;background:#ffffff1c;pointer-events:none}
+.pgr b{position:absolute;inset:0;background:var(--or);transform-origin:0 0;transform:scaleX(var(--p,0))}
+.pgr .mto{width:26px;height:20px;top:3px;margin:-22px 0 0 -13px}
+.pgr{z-index:3}@media(max-width:700px){.pgr .mto{display:none}}
+.links a{position:relative}.links a.on{box-shadow:none;padding-bottom:18px;margin-bottom:0}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:10px;height:3px;background:var(--or);transform:skewX(-18deg) scaleX(0);transform-origin:0 0;transition:transform .3s cubic-bezier(.2,.8,.2,1)}.links a.on::after{transform:skewX(-18deg)}
+/* modalidades */
+.dt button{position:relative;transition:background .25s,color .25s}
+.dt .sg{display:flex;gap:3px;margin-top:auto;padding-top:9px}.dt .sg i{height:7px;flex:0 1 16px;transform:skewX(-18deg);background:#ffffff24}.dt .sg i.y{background:var(--c)}.dt [aria-selected=true] .sg i{background:#0000004d}.dt [aria-selected=true] .sg i.y{background:#fff}
+.an #modalidades:not(.go) .sg i.y{opacity:0}.an .sg i.y{transition:opacity .15s calc(.35s + var(--n)*.045s)}
+.dp .art{position:relative}
+.dp .art .vz{--k:var(--c)}
+.an .dp .art .vz{animation:tb-vz .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes tb-vz{from{inset:34%;opacity:0}}
+.an .dp .art>:first-child{animation:tb-fo .5s both}@keyframes tb-fo{from{opacity:.25}}
+.ink{position:relative;margin:18px 0 6px;padding:14px 16px 10px;background:#161616;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:center}
+.ink::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--c);transition:background .3s}
+.ink>svg{width:100%;height:auto;max-height:180px;overflow:visible}
+.ink div{text-align:right}.ink small{display:block;font-size:14px;color:#ffffffb0}.ink b{font:400 clamp(20px,2.2vw,30px)/1.1 "Russo One",Impact,sans-serif;color:#fff}
+.ink .gr{transform-origin:30px 134px;transform:rotate(var(--a))}.ink .gl{transform-origin:30px 134px;transform:rotate(var(--b))}
+.an .ink .gr,.an .ink .gl{transition:transform .9s cubic-bezier(.3,1.35,.5,1)}
+.ink .cu{fill:none;stroke:var(--c);stroke-width:4}.ink .sue{fill:none;stroke:var(--c);stroke-width:7;stroke-dasharray:2 16;opacity:.55}
+.an .ink .sue{animation:tb-su .55s linear infinite}@keyframes tb-su{to{stroke-dashoffset:18}}
+.ink .ba{fill:none;stroke:#ffffff40;stroke-width:1.5}.ink .gl line{stroke:var(--c);stroke-width:2;stroke-dasharray:4 5;opacity:.75}
+.ink text{fill:#ffffffa8;font:500 12px Inter,sans-serif}
+.inf .cp{margin-top:2px}
+@media(max-width:860px){.ink{grid-template-columns:minmax(0,1fr);padding:12px 12px 10px;margin:12px 0 4px}.ink div{text-align:left;order:-1}.ink text{display:none}.dt .sg{gap:2px;padding-top:7px}.dt .sg i{height:5px}}
+/* albumes vivos: pasan sus fotos solos */
+.albs .fo{position:absolute;inset:0;transition:scale .3s ease-out}.albs .fo img{position:absolute;inset:0;scale:none!important}
+.albs .fo .nu{animation:tb-pa .9s cubic-bezier(.6,0,.2,1) both}@keyframes tb-pa{from{clip-path:polygon(0 0,0 0,-22% 100%,-22% 100%)}to{clip-path:polygon(0 0,124% 0,102% 100%,-22% 100%)}}
+@media(hover:hover){.albs button:hover .fo{scale:1.04}}
+.albs button::after{background:linear-gradient(#0000 34%,#000000b0 72%,#000e)}
+.albs .sg{display:flex;gap:4px;margin-top:9px}.albs .sg i{width:22px;height:5px;transform:skewX(-18deg);background:#ffffff4d;transition:background .3s}.albs .sg i.y{background:var(--or)}
+.ln::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--k,var(--or));z-index:3;transform-origin:0 0}
+.an .ln::before{transition:transform .8s calc(var(--d,0s) + .2s) cubic-bezier(.2,.8,.2,1)}.an .tj:not(.go) .ln::before,.an .tj.ln:not(.go)::before{transform:scaleX(0)}
+@media(hover:hover){.an .til.go{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}.an .til.go.mv{transition:transform .12s linear}}
+/* videos */
+.vids .tm{position:absolute;left:0;bottom:0;height:4px;width:100%;background:#ffffff33;z-index:2}.vids .tm i{position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--or);transform-origin:0 0}
+.an .vids .tm i{transition:transform 1.1s calc(var(--d,0s) + .35s) cubic-bezier(.2,.8,.2,1)}.an .vids a:not(.go) .tm i{transform:scaleX(0)}
+.vids .du{bottom:13px}
+.vids .pl,.reels .pl{width:56px;height:40px;border-radius:0;background:var(--or);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);transition:scale .2s ease-out}
+@media(hover:hover){.vids a:hover .pl,.reels a:hover .pl{scale:1.18}}
+.reels .eq{position:absolute;left:14px;top:18px;height:26px;display:flex;align-items:end;gap:3px;z-index:2}.reels .eq i{width:5px;height:100%;background:var(--or);transform-origin:0 100%;transform:scaleY(.35)}.reels .eq i:nth-child(2){transform:scaleY(.8)}.reels .eq i:nth-child(3){transform:scaleY(.55)}
+.an .reels .eq i{animation:tb-eq .9s ease-in-out infinite alternate}.an .reels .eq i:nth-child(2){animation-duration:.62s}.an .reels .eq i:nth-child(3){animation-duration:.78s}.an .reels .eq i:nth-child(4){animation-duration:.54s}@keyframes tb-eq{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
+/* almuerzo: el visor enfoca al grupo */
+.enf{position:relative;margin-top:30px}.enf img{margin:0!important;width:100%!important}
+.enf .vz{--l:clamp(24px,5vw,60px);--g:3px;--k:var(--or);inset:clamp(10px,2vw,24px)}
+.an .enf img{transition:filter .8s .25s}.an .enf:not(.go) img{filter:blur(14px) brightness(.6)}
+.an .enf .vz{transition:inset .9s .1s cubic-bezier(.3,1.3,.5,1),opacity .3s .1s}.an .enf:not(.go) .vz{inset:30% 38%;opacity:0}
+@media(max-width:560px){.enf{width:calc(100% + 2*max(4vw,16px));margin:22px calc(-1*max(4vw,16px)) 0}}
+/* mapa de miembros: relieve y trazos inventados, no son rutas reales */
+.mp{background:#0a0a0a}
+.mpv{position:relative;aspect-ratio:3/2;overflow:hidden;background:#111}.mpv>*{position:absolute;inset:0;width:100%;height:100%}
+.mpv .tr,.mpv .cm{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.an .mpv .tr{stroke-dasharray:1;transition:stroke-dashoffset 1.8s calc(.3s + var(--n)*.35s) cubic-bezier(.5,0,.2,1)}.an .mpv:not(.go) .tr{stroke-dashoffset:1}
+.mpv .cm{stroke:#fff;opacity:0}.an .mpv.go .cm{opacity:1;stroke-dasharray:.03 1.1;animation:tb-cm 4.5s calc(2.2s + var(--n)*.9s) linear infinite backwards}@keyframes tb-cm{from{stroke-dashoffset:.04}to{stroke-dashoffset:-1.06}}
+.mpv .bar{width:34%;inset:0 auto 0 0;background:linear-gradient(90deg,#f8650600,#f8650638);border-right:2px solid #f86506b0;opacity:0}
+.an .mpv.go .bar{opacity:1;animation:tb-ba 5s linear infinite}@keyframes tb-ba{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
+.mpv .cnd{inset:50% auto auto 50%;width:auto;height:auto;translate:-50% -50%;background:#0a0a0ae0;padding:16px 26px;display:grid;justify-items:center;gap:8px;font:400 15px "Russo One",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;white-space:nowrap}
+.mpv .cnd svg{width:34px;height:38px}
+/* cierre: cuentavueltas; al apuntar al boton la aguja sube al rojo */
+.club{background:#0a0a0a;color:var(--ink);overflow:hidden;border-top:1px solid var(--line)}.club>.cn{position:absolute;inset:0;width:100%;height:100%;opacity:.6;-webkit-mask:radial-gradient(ellipse 34% 40% at 50% 60%,#0003 40%,#000);mask:radial-gradient(ellipse 34% 40% at 50% 60%,#0003 40%,#000)}
+.club .wrap{position:relative}
+.join{position:relative;max-width:720px;margin:auto;aspect-ratio:600/352;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.join>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.join .tq line{stroke:#ffffff30;stroke-width:3}.join .tq line.y{stroke:var(--c)}
+.an .join .tq line{transition:stroke .12s calc(var(--n)*.018s)}.an .join:not(.go) .tq line{stroke:#ffffff30}
+.join .agj{transform-origin:300px 300px;transform:rotate(38deg)}.an .join .agj{transition:transform 1.5s cubic-bezier(.3,1.25,.45,1)}.an .join:not(.go) .agj{transform:rotate(-100deg)}
+.an .join.go.rev .agj{transform:rotate(92deg);transition:transform .45s cubic-bezier(.2,1.5,.4,1)}.an .join.rev .agj g{transform-origin:300px 300px;animation:mk-ral .07s linear infinite alternate}
+.club .join h2{position:relative;color:#fff;font:400 clamp(24px,4.6vw,46px)/1.1 "Russo One",Impact,sans-serif;letter-spacing:.03em;margin:0 auto 20px}
+.join .btn{z-index:1}
+@media(max-width:560px){.join{aspect-ratio:auto;padding-top:46vw}.join>svg{height:auto;inset:0 0 auto}}
+footer{background:#0d0d0d}.fc h4{color:#ffffff8c;font-size:13px}.fb{color:#ffffff8c}
+.soc a{transition:background .2s,color .2s}@media(hover:hover){.soc a:hover{background:var(--or);color:#fff}}
+.an dialog[open]{animation:tb-di .28s cubic-bezier(.2,.8,.2,1)}@keyframes tb-di{from{opacity:0;transform:translateY(18px)}}
+.ride{border-top:4px solid var(--or)}
 </style>
 </head>
 <body>
@@ -267,14 +377,17 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
     <a class="sq" href="miembros/" aria-label="Ingreso de miembros"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></a>
     <button class="btn" data-ride>Rueda con nosotros</button>
   </div>
+  <div class="pgr" id="pgr" aria-hidden="true"><b></b><div class="mto"></div></div>
 </header>
 
 <main>
 <section class="intro" id="inicio">
   <img class="hbg" src="fotos/portada-video.jpg" alt="">
+  <canvas class="cn" aria-hidden="true"></canvas>
   <video id="hv" src="fotos/portada.mp4" poster="fotos/portada-video.jpg" autoplay muted loop playsinline preload="auto" aria-label="Video aéreo de los pilotos del MotoClub La Paz reunidos con sus motos en la montaña"></video>
   <div class="dim"></div>
   <h1 class="lp">La Paz</h1>
+  <div class="crs" id="crs" aria-hidden="true"></div>
 </section>
 
 <section class="sec dsc" id="modalidades"><div class="wrap">
@@ -328,7 +441,7 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
 <section class="sec alm" id="almuerzo"><div class="wrap">
   <div class="eb">El club</div>
   <h2>Almuerzo de fin de año 2025</h2>
-  <img src="fotos/almuerzo-2025.jpg" alt="Miembros del MotoClub La Paz reunidos en el almuerzo de fin de año 2025" width="1600" height="720" loading="lazy">
+  <div class="enf"><img src="fotos/almuerzo-2025.jpg" alt="Miembros del MotoClub La Paz reunidos en el almuerzo de fin de año 2025" width="1600" height="720" loading="lazy"><i class="vz"></i></div>
 </div></section>
 
 <section class="sec mp" id="mapa"><div class="wrap mgrid">
@@ -338,11 +451,11 @@ footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4v
     <p class="lead">La base de rutas del MotoClub La Paz: cada track de Google Earth o GPS, con distancia, altura y nivel. Se abre con el PIN del club, que la directiva da a cada miembro.</p>
     <a class="btn" href="miembros/" style="margin-top:22px">Abrir el mapa</a>
   </div>
-  <svg class="cut" viewBox="0 0 600 400" aria-hidden="true"><rect width="600" height="400" fill="#2a2d33"/><path d="M0 260 C80 230 120 280 200 250 C280 220 300 150 380 140 C460 130 520 170 600 150 V400 H0Z" fill="#33373e"/><path d="M0 120 C100 90 160 140 260 110 C360 80 420 40 600 60" fill="none" stroke="#3d424a" stroke-width="30"/><g fill="none" stroke="#ffffff1a"><path d="M60 0 V400 M180 0 V400 M300 0 V400 M420 0 V400 M540 0 V400 M0 80 H600 M0 200 H600 M0 320 H600"/></g><path d="M70 320 C140 280 170 300 230 240 C280 190 330 220 380 170 C420 130 480 150 540 100" fill="none" stroke="#f86506" stroke-width="3" opacity=".55"/><path d="M100 140 C170 170 240 120 320 130 C400 140 430 90 500 70" fill="none" stroke="#3fae4a" stroke-width="3" opacity=".5"/><path d="M120 360 C200 330 260 350 330 300" fill="none" stroke="#2d7fe0" stroke-width="3" opacity=".5"/><rect x="220" y="150" width="160" height="100" fill="#0a0a0acc"/><rect x="284" y="168" width="32" height="26" fill="#f86506"/><path d="M290 168 V160 a10 10 0 0 1 20 0 V168" fill="none" stroke="#f86506" stroke-width="4"/><text x="300" y="226" fill="#fff" font-size="13" font-family="Inter" font-weight="600" letter-spacing="2" text-anchor="middle">SOLO MIEMBROS</text></svg>
+<div class="mpv cut" aria-hidden="true"><canvas class="cn"></canvas><svg viewBox="0 0 600 400"><path class="tr" pathLength="1" style="stroke:#43b649;--n:0" d="M60 300C120 250 150 290 200 235S300 210 330 165S440 150 540 60"/><path class="cm" pathLength="1" style="--n:0" d="M60 300C120 250 150 290 200 235S300 210 330 165S440 150 540 60"/><path class="tr" pathLength="1" style="stroke:#2d8cf0;--n:1" d="M90 90C150 130 190 80 260 110S360 90 400 130S480 210 550 190"/><path class="cm" pathLength="1" style="--n:1" d="M90 90C150 130 190 80 260 110S360 90 400 130S480 210 550 190"/><path class="tr" pathLength="1" style="stroke:#f86506;--n:2" d="M70 200C130 180 160 210 220 180S330 260 390 235S470 300 545 270"/><path class="cm" pathLength="1" style="--n:2" d="M70 200C130 180 160 210 220 180S330 260 390 235S470 300 545 270"/><path class="tr" pathLength="1" style="stroke:#e53935;--n:3" d="M150 350C200 320 230 340 290 300S400 340 480 345"/><path class="cm" pathLength="1" style="--n:3" d="M150 350C200 320 230 340 290 300S400 340 480 345"/></svg><i class="bar"></i><div class="cnd cut"><svg viewBox="0 0 34 38"><path d="M9 17V11a8 8 0 0 1 16 0v6" fill="none" stroke="#f86506" stroke-width="4"/><path d="M3 16h28v20H3z" fill="#f86506"/></svg>Solo miembros</div></div>
 </div></section>
 
-<section class="sec club" id="club"><div class="wrap">
-  <div class="join"><h2>¿Listo para rodar<br>con el club?</h2><button class="btn" data-ride>Quiero ser miembro</button></div>
+<section class="sec club" id="club"><canvas class="cn" aria-hidden="true"></canvas><div class="wrap">
+  <div class="join" id="jn"><h2>¿Listo para rodar<br>con el club?</h2><button class="btn" data-ride>Quiero ser miembro</button></div>
 </div></section>
 </main>
 
@@ -415,21 +528,26 @@ const DS=[
   m:'Motos Enduro puras ligeras, preferentemente con mousse.',
   e:['KTM 300 XC-W / EXC 2T','Husqvarna TE 300','GasGas EC 300','Beta Xtrainer / RR 300 2T','Sherco SE 300'],v:'Prohibido para ATV/UTV y motos pesadas.'}];
 const DC=['gris','verde','azul','naranja','rojo'].map(k=>DIF[k][0]);
-$('dT').innerHTML=DS.map((d,i)=>{const [l,n]=d.n.split(' · ');return `<button role="tab" class="n${i+1}" data-d="${i}" aria-controls="dP" style="--c:${DC[i]}"><small>${l}</small><b>${n}</b></button>`}).join('');
+$('dT').innerHTML=DS.map((d,i)=>{const [l,n]=d.n.split(' · ');return `<button role="tab" class="n${i+1}" data-d="${i}" aria-controls="dP" style="--c:${DC[i]}"><small>${l}</small><b>${n}</b><span class="sg" aria-hidden="true">${DS.map((_,j)=>`<i${j<=i?' class="y"':''} style="--n:${i*2+j}"></i>`).join('')}</span></button>`}).join('');
 /* el video de la ficha solo carga y corre cuando esta a la vista */
 const dio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.play().catch(()=>{e.target.controls=true});else e.target.pause()}),{threshold:.2});
+/* inclinometro: angulos reales de la pendiente de cada nivel, [desde, hasta] en %; el nivel 1 no tiene cifra */
+const PD=[[0,0],[0,15],[15,24],[25,38],[38,45]],gd=p=>-Math.atan(p/100)*180/Math.PI,px=(p,q)=>{const a=Math.atan(p/100);return[(30+q*Math.cos(a)).toFixed(1),(134-q*Math.sin(a)).toFixed(1)].join(' ')};
+$('dI').innerHTML=`<div id="dH"></div><div class="ink" id="dK"><svg viewBox="0 0 370 146" aria-hidden="true"><path class="ba" d="M30 134H330M${px(0,300)}A300 300 0 0 0 ${px(50,300)}"/>${[10,20,30,40].map(p=>`<path class="ba" d="M${px(p,294)}L${px(p,306)}"/><text x="${px(p,314).split(' ')[0]}" y="${+px(p,314).split(' ')[1]+4}">${p}%</text>`).join('')}<g class="gl"><line x1="30" y1="134" x2="326" y2="134"/></g><g class="gr"><path class="sue" d="M30 139H322"/><path class="cu" d="M30 134H326"/><g id="dM"></g></g></svg><div><small id="dL"></small><b id="dG"></b></div></div><div id="dB"></div>`;
 const dgo=i=>{const d=DS[i],[l,n]=d.n.split(' · ');
+ $('dP').style.setProperty('--c',DC[i]);$('dK').style.setProperty('--a',gd(PD[i][1])+'deg');$('dK').style.setProperty('--b',gd(PD[i][0])+'deg');$('dL').textContent=d.p?'Pendiente':'Superficie';$('dG').textContent=d.p||'Asfalto';
  [...$('dT').children].forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
  $('dArt').classList.toggle('vid',!!d.vid);$('dP').classList.toggle('full',!!d.full);$('dP').classList.toggle('alto',!!d.alto);
- $('dArt').innerHTML=d.vid?`<video src="fotos/${d.f}.mp4" poster="fotos/${d.f}.jpg" muted loop playsinline preload="none" aria-label="Video de ${d.n}, visto desde la moto"></video>`:`<img src="fotos/${d.f}.jpg" alt="${d.n}" style="object-position:50% ${d.y}%">`;
+ $('dArt').innerHTML=d.vid?`<video src="fotos/${d.f}.mp4" poster="fotos/${d.f}.jpg" muted loop playsinline preload="none" aria-label="Video de ${d.n}, visto desde la moto"></video><i class="vz"></i>`:`<img src="fotos/${d.f}.jpg" alt="${d.n}"><i class="vz"></i>`;
  dio.disconnect();const v=$('dArt').querySelector('video');if(v){v.muted=true;if(RM==='auto')v.controls=true;else dio.observe(v)}
- $('dI').innerHTML=`<p class="lv">${l}</p><h3>${n}</h3><h4>Terreno</h4><p>${esc(d.t)}</p>${d.p?`<p>Pendiente: ${d.p}.</p>`:''}<h4>Motos aptas</h4><p>${d.m} Por ejemplo:</p><ul>${d.e.map(x=>`<li>${x}</li>`).join('')}</ul>${d.v?`<p class="av2">${d.v}</p>`:''}<button class="btn" data-ride>Rueda con nosotros</button>`};
+ $('dH').innerHTML=`<p class="lv">${l}</p><h3>${n}</h3>`;$('dB').innerHTML=`<h4>Terreno</h4><p>${esc(d.t)}</p><h4>Motos aptas</h4><p>${d.m} Por ejemplo:</p><ul>${d.e.map(x=>`<li>${x}</li>`).join('')}</ul>${d.v?`<p class="av2">${d.v}</p>`:''}<button class="btn" data-ride>Rueda con nosotros</button>`};
 $('dT').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)dgo(+b.dataset.d)});
 $('dT').addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(k){e.preventDefault();const i=(+document.activeElement.dataset.d+k+5)%5;dgo(i);$('dT').children[i].focus()}});
 dgo(0);
 /* videos: id de YouTube, titulo (sin nombres de rutas ni lugares), fecha, duracion, 1 si es vertical, 2 si YouTube no deja verlo fuera de su sitio (musica con derechos): ese abre YouTube; miniatura fotos/yt-N.jpg */
 const YT=[['3od0FqSaBvw','Enduro de Altura, día 1','2026','18:27',1],['0pIPHxL-2nw','Enduro de Altura, día 2','2026','24:31',1],['3D3IUTVJv90','Zetas de enduro','Octubre 2025','3:17',1],['cKtRm1_-sDQ','Ruta de enduro','Septiembre 2025','5:41',1],['AkiLWYt3Boo','Salida del club','Julio 2025','1:55'],['MXWhDSDMrsA','Bajada de zetas','Junio 2025','4:06',2]];
-$('vids').innerHTML=YT.map(([id,t,f,m,v],i)=>`<a href="https://youtu.be/${id}" target="_blank" rel="noopener"${v===2?'':` data-yt="${i}"`} aria-label="${v===2?'Ver en YouTube':'Ver video'}: ${t}, ${f}"><span class="th cut"><img src="fotos/yt-${i+1}.jpg" alt="" width="480" height="800" loading="lazy"><span class="pl"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></span><span class="du">${m}</span></span><b>${t}</b><small>${f}${v===2?' · Se abre en YouTube':''}</small></a>`).join('');
+const sgs=m=>m.split(':').reduce((a,b)=>a*60+ +b,0),smx=Math.max(...YT.map(y=>sgs(y[3])));/* la barra compara la duracion con el video mas largo */
+$('vids').innerHTML=YT.map(([id,t,f,m,v],i)=>`<a class="tj til" href="https://youtu.be/${id}" target="_blank" rel="noopener"${v===2?'':` data-yt="${i}"`} aria-label="${v===2?'Ver en YouTube':'Ver video'}: ${t}, ${f}"><span class="th cut ln"><img src="fotos/yt-${i+1}.jpg" alt="" width="480" height="800" loading="lazy"><span class="pl"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></span><span class="du">${m}</span><span class="tm"><i style="--w:${Math.round(sgs(m)/smx*100)}%"></i></span></span><b>${t}</b><small>${f}${v===2?' · Se abre en YouTube':''}</small></a>`).join('');
 /* el video se ve en la misma pagina; con Ctrl/Cmd + clic sigue abriendo YouTube */
 const dV=$('dVid');
 const ver=(e,t,sub,url,red,vert,src)=>{if(e.ctrlKey||e.metaKey||e.shiftKey||!dV.showModal)return;e.preventDefault();
@@ -442,7 +560,7 @@ dV.addEventListener('close',()=>{$('vP').innerHTML=''});
 dV.addEventListener('click',e=>{if(e.target===dV)dV.close()});
 /* tiktok de Johan: id del video y titulo (sin nombres de rutas ni lugares); portada fotos/tt-N.jpg, desde la 2. Antes de sumar uno, verlo entero: que no salga un mapa */
 const TKU='https://www.tiktok.com/@johan_alvarado_o',TK=[['7710055412887833863','Enduro Adventure con el club'],['7703683496253885703','Y no volvimos a esa ruta'],['7702996609436552456','Adventure en la XR 400'],['7711531200942263559','Escucha a tu cuerpo']];
-$('reels').innerHTML=TK.map(([id,t],i)=>`<a class="cut" href="${TKU}/video/${id}" target="_blank" rel="noopener" data-tk="${i}" aria-label="Ver video: ${t}"><img src="fotos/tt-${i+2}.jpg" alt="" loading="lazy"><span class="pl"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#111"/></svg></span></a>`).join('');
+$('reels').innerHTML=TK.map(([id,t],i)=>`<a class="cut ln tj til" href="${TKU}/video/${id}" target="_blank" rel="noopener" data-tk="${i}" aria-label="Ver video: ${t}"><img src="fotos/tt-${i+2}.jpg" alt="" loading="lazy"><span class="pl"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></span><span class="eq"><i></i><i></i><i></i><i></i></span></a>`).join('');
 $('reels').addEventListener('click',e=>{const a=e.target.closest('[data-tk]');if(!a)return;const [id,t]=TK[+a.dataset.tk];
  ver(e,t,'TikTok de Johan Alvarado',`${TKU}/video/${id}`,'TikTok',true,`https://www.tiktok.com/player/v1/${id}?autoplay=1&loop=1&description=0&rel=0`)});
 
@@ -454,7 +572,8 @@ const ALB=[
  {n:'Ruta adventure de fin de año',f:'Diciembre 2025',c:'dic-1',p:['dic-1','dic-2','dic-3']},
  {n:'Competencia y premiación',f:'Noviembre 2025',c:'comp-1',p:['comp-1','comp-2']},
  {n:'Amigos de ruta',f:'Octubre y noviembre 2025',c:'amigos-1',p:['amigos-1','amigos-2','amigos-3','amigos-4']}];
-$('albs').innerHTML=ALB.map((a,i)=>`<button class="cut" data-alb="${i}"><img src="fotos/${a.c}-m.jpg" alt="" loading="lazy"><span class="t"><b>${a.n}</b><span>${a.f} · ${a.p.length} fotos</span></span></button>`).join('');
+$('albs').innerHTML=ALB.map((a,i)=>`<button class="cut ln tj til" data-alb="${i}"><span class="fo"><img src="fotos/${a.c}-m.jpg" alt="" loading="lazy"></span><span class="t"><b>${a.n}</b><span>${a.f} · ${a.p.length} fotos</span><span class="sg" aria-hidden="true">${a.p.map(p=>`<i${p===a.c?' class="y"':''}></i>`).join('')}</span></span></button>`).join('');
+window.ALBF=ALB.map(a=>a.p);
 const dA=$('dAlb'),aV=$('aV');let ai=0,an=0;
 const acount=()=>{$('aN').textContent=(ai+1)+' / '+an;$('aP').disabled=ai===0;$('aS').disabled=ai===an-1};
 const ago=i=>{i=Math.max(0,Math.min(an-1,i));aV.scrollTo({left:i*aV.clientWidth,behavior:RM})};
@@ -609,6 +728,58 @@ C.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFram
 new ResizeObserver(()=>{W=C.clientWidth;H=C.clientHeight;const d=Math.min(devicePixelRatio||1,2);C.width=W*d;C.height=H*d;dib()}).observe(C);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sig()});
 ficha();let ya=false;new IntersectionObserver(e=>{if(!ya&&e.some(x=>x.isIntersecting)){ya=true;abre(0)}},{rootMargin:'500px'}).observe(S);new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;if(vis)sig()},{threshold:.05}).observe(S);}
+/* === tablero: movimiento de toda la pagina === */
+{const $=id=>document.getElementById(id),H=document.documentElement,quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,raton=matchMedia('(hover:hover)').matches,
+moto=(document.querySelector('#mk .moto svg')||{outerHTML:''}).outerHTML,lim=(v,a,b)=>Math.max(a,Math.min(b,v));
+/* curvas de nivel generadas al azar (WebGL): adorno, no es el relieve de ningun lugar */
+const curvas=c=>{const caja=c.parentElement;if(!c.offsetWidth)return null;const gl=c.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:true});if(!gl||!gl.getExtension('OES_standard_derivatives'))return null;
+ const p=gl.createProgram();for(const[t,f]of[[gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'],[gl.FRAGMENT_SHADER,`#extension GL_OES_standard_derivatives:enable
+precision highp float;uniform vec2 r,m;uniform float t;
+float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float l(float v,float w){float d=fwidth(v);return 1.-smoothstep(0.,d*w,abs(fract(v-.5)-.5));}
+void main(){vec2 u=gl_FragCoord.xy/r.y*3.2;vec2 q=u+vec2(t*.035,t*.012);float e=n(q)*.62+n(q*2.1+7.)*.27+n(q*4.3+3.)*.09;e+=t*.006;
+float a=l(e*18.,1.5)*.22,b=l(e*3.6,.55)*.75;float g=exp(-dot(gl_FragCoord.xy-m,gl_FragCoord.xy-m)/(r.y*r.y*.05));
+vec3 k=mix(vec3(1.),vec3(.973,.396,.024),clamp(b+g,0.,1.));float o=max(a*(1.+g*2.5),b);gl_FragColor=vec4(k*o,o);}`]]){const s=gl.createShader(t);gl.shaderSource(s,f);gl.compileShader(s);gl.attachShader(p,s)}
+ gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))return null;gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(p,0,'a');gl.vertexAttribPointer(gl.getAttribLocation(p,'a'),2,gl.FLOAT,false,0,0);
+ const U=k=>gl.getUniformLocation(p,k),ur=U('r'),um=U('m'),ut=U('t'),K=Math.min(devicePixelRatio||1,1.25);let mx=-9e3,my=-9e3,ult=-99,ver=false,raf=0;const t0=Math.random()*40+20;
+ const pinta=t=>{const w=Math.round(c.clientWidth*K),h=Math.round(c.clientHeight*K);if(!w)return;if(c.width!==w||c.height!==h){c.width=w;c.height=h}gl.viewport(0,0,w,h);gl.uniform2f(ur,w,h);gl.uniform2f(um,mx*K,h-my*K);gl.uniform1f(ut,t0+t/1000);gl.drawArrays(gl.TRIANGLES,0,3)};
+ /* en un equipo lento las curvas se quedan quietas */
+ let ant=0,len=0;const paso=t=>{raf=0;if(!ver){ant=0;return}if(ant)len=len*.95+(t-ant)*.05;ant=t;if(len>45)return;if(t-ult>32){ult=t;pinta(t)}raf=requestAnimationFrame(paso)};
+ if(raton)caja.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top},{passive:true});
+ pinta(0);new ResizeObserver(()=>pinta(ult>0?ult:0)).observe(c);
+ if(!quieto)new IntersectionObserver(e=>{ver=e[e.length-1].isIntersecting;if(ver&&!raf)raf=requestAnimationFrame(paso)}).observe(c)};
+document.querySelectorAll('canvas.cn').forEach(c=>{if(c.parentElement.id==='inicio'&&matchMedia('(max-aspect-ratio:4/5)').matches)return c.remove();curvas(c)});
+/* cresta de la portada */
+const P=[[0,92],[70,84],[130,88],[210,66],[270,74],[350,46],[410,60],[470,52],[540,72],[620,40],[690,54],[770,26],[840,44],[910,18],[1000,30]],alt=x=>{for(let i=1;i<P.length;i++)if(x<=P[i][0]){const[a,b]=P[i-1],[c,d]=P[i];return b+(d-b)*(x-a)/(c-a)}return P[P.length-1][1]},lin='M'+P.map(p=>p.join(' ')).join('L'),cr=$('crs');
+cr.innerHTML=`<svg viewBox="0 0 1000 118" preserveAspectRatio="none"><defs><clipPath id="crc"><rect width="0" height="118"/></clipPath></defs><path class="rl" d="${lin}V118H0Z"/><path class="l0" d="${lin}"/><g clip-path="url(#crc)"><path class="l1" d="${lin}"/></g></svg><div class="mto">${moto}</div>`;
+const cm=cr.querySelector('.mto'),cx=cr.querySelector('rect'),pg=$('pgr'),pm=pg.querySelector('.mto'),pb=pg.querySelector('b'),nav=$('nav'),ini=$('inicio');pm.innerHTML=moto;
+$('dM').innerHTML=moto.replace('<svg ','<svg x="170" y="86" width="62" height="49" ');
+let ent=quieto?1:0,frena=0;
+const LK=[...document.querySelectorAll('.links a')],SC=[...document.querySelectorAll('main>section')];
+const sigue=()=>{const w=cr.clientWidth,hh=cr.clientHeight,ih=ini.offsetHeight,x=lim(ent*300+scrollY/ih*640,0,985),f=v=>alt(lim(v,0,1000))*hh/118;
+ if(scrollY<ih){cx.setAttribute('width',x);cm.style.transform=`translate(${x*w/1000}px,${f(x)}px) rotate(${Math.atan2(f(x+14)-f(x-14),28*w/1000)*180/Math.PI}deg)`}
+ const k=lim(scrollY/Math.max(1,H.scrollHeight-innerHeight),0,1);pb.style.setProperty('--p',k);pm.style.transform=`translateX(${13+k*(innerWidth-26)}px)`;
+ let act=SC[0];for(const s of SC)if(s.getBoundingClientRect().top<innerHeight*.45)act=s;const id=act.id||(act.classList.contains('tt')?'videos':'');LK.forEach(a=>{const y=a.hash==='#'+id;a.classList.toggle('on',y);y?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})};
+let pide=0;const rueda=()=>{[cm,pm].forEach(m=>m.classList.add('on'));clearTimeout(frena);frena=setTimeout(()=>[cm,pm].forEach(m=>m.classList.remove('on')),220)};
+addEventListener('scroll',()=>{if(!pide)pide=requestAnimationFrame(()=>{pide=0;sigue()});rueda()},{passive:true});
+new ResizeObserver(sigue).observe(document.body);sigue();
+if(!quieto){H.classList.add('an');
+ const t0=performance.now(),ar=t=>{const k=lim((t-t0-300)/2400,0,1);ent=k<.5?2*k*k:1-(2-2*k)**2/2;sigue();rueda();if(k<1)requestAnimationFrame(ar)};requestAnimationFrame(ar);
+ /* entradas: una vez cada una; .vis detiene lo que no esta a la vista */
+ const once=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){once.unobserve(e.target);e.target.classList.add('go')}}),{rootMargin:'0px 0px -12% 0px'}),vis=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('vis',e.isIntersecting)));
+ for(const g of['albs','vids','reels'])[...$(g).children].forEach((b,i,l)=>{const col=getComputedStyle($(g)).gridTemplateColumns.split(' ').length,j=i%col;b.style.setProperty('--d',(.09*j-.006*j*j).toFixed(3)+'s')});
+ document.querySelectorAll('.sec,.tj,.enf,.mpv,.join').forEach(e=>once.observe(e));SC.forEach(e=>vis.observe(e));
+ /* tarjetas que se inclinan con el puntero */
+ if(raton)document.querySelectorAll('.til').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.classList.add('mv');b.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*9+'deg');b.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*7+'deg')});b.addEventListener('pointerleave',()=>{b.classList.remove('mv');b.style.setProperty('--rx','0deg');b.style.setProperty('--ry','0deg')})});
+ /* albumes vivos: de a una tarjeta por vez, solo las que se ven */
+ const T=[...$('albs').children].map(b=>({b,f:b.querySelector('.fo'),s:[...b.querySelectorAll('.sg i')],l:ALBF[+b.dataset.alb],v:false})),av=new IntersectionObserver(es=>es.forEach(e=>{T.find(t=>t.b===e.target).v=e.isIntersecting}),{threshold:.5});T.forEach(t=>{t.i=t.s.findIndex(x=>x.classList.contains('y'));av.observe(t.b)});
+ let tu=0;setInterval(()=>{if(document.hidden||document.querySelector('dialog[open]'))return;const L=T.filter(t=>t.v&&t.b.classList.contains('go')&&t.l.length>1);if(!L.length)return;const t=L[tu++%L.length],i=(t.i+1)%t.l.length,m=new Image();m.alt='';m.className='nu';m.src=`fotos/${t.l[i]}-m.jpg`;m.decode().then(()=>{t.f.append(m);t.i=i;t.s.forEach((x,k)=>x.classList.toggle('y',k===i));setTimeout(()=>{while(t.f.children.length>1&&t.f.firstChild!==m)t.f.firstChild.remove()},950)}).catch(()=>{})},1700);
+}
+/* cuentavueltas del cierre, con los colores de los cinco niveles */
+const jn=$('jn'),CN=['#7d8a96','#43b649','#2d8cf0','#ff8a00','#e53935'];jn.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 600 352" aria-hidden="true"><g class="tq">${Array.from({length:61},(_,i)=>{const a=(-100+i*200/60)*Math.PI/180,q=i%12?262:248;return`<line class="y" style="--c:${CN[Math.min(4,i/12.2|0)]};--n:${i}" x1="${(300+q*Math.sin(a)).toFixed(1)}" y1="${(300-q*Math.cos(a)).toFixed(1)}" x2="${(300+286*Math.sin(a)).toFixed(1)}" y2="${(300-286*Math.cos(a)).toFixed(1)}"/>`}).join('')}</g><g class="agj"><g><path d="M296 128L300 62l4 66z" fill="#fff"/><path d="M295 150l1-18h8l1 18z" fill="#e53935"/></g></g></svg>`);
+const jb=jn.querySelector('.btn');for(const[e,y]of[['pointerenter',1],['focus',1],['pointerleave',0],['blur',0]])jb.addEventListener(e,()=>jn.classList.toggle('rev',!!y));
+}
 </script>
 </body>
 </html>
