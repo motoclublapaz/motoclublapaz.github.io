@@ -598,7 +598,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-ride]')){e.prev
 dR.addEventListener('click',e=>{if(e.target===dR)dR.close()});
 }
 /* marcador: solo cantidades por nivel [Adventure, Trail / Rally, Enduro Tecnico, Hard Enduro]. Los puntos del radar son decorativos, no ubicaciones */
-{const LI=[1,5,24,9],EX=[1,7,43,6],NV=[['Adventure','#43b649'],['Trail / Rally','#2d8cf0'],['Enduro Técnico','#ff8a00'],['Hard Enduro','#e53935']],su=a=>a.reduce((x,y)=>x+y,0),A=su(LI),X=su(EX),tot=A+X||1,pc=Math.round(A/tot*100),M=document.getElementById('mk'),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,
+{const LI=[1,5,27,9],EX=[1,7,43,6],NV=[['Adventure','#43b649'],['Trail / Rally','#2d8cf0'],['Enduro Técnico','#ff8a00'],['Hard Enduro','#e53935']],su=a=>a.reduce((x,y)=>x+y,0),A=su(LI),X=su(EX),tot=A+X||1,pc=Math.round(A/tot*100),M=document.getElementById('mk'),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,
 pol=(a,r)=>{const t=(a-90)*Math.PI/180;return[(100+r*Math.cos(t)).toFixed(1),(100+r*Math.sin(t)).toFixed(1)]},
 /* un taco por ruta lista, un diente por ruta por explorar */
 rayos=(n,r0,r1,cz)=>Array.from({length:n},(_,k)=>{const a=k*360/n,[x,y]=pol(a+(k%2?cz:-cz),r0),[u,v]=pol(a,r1);return`<path d="M${x} ${y}L${u} ${v}"/>`}).join(''),
